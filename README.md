@@ -116,7 +116,7 @@ Same model on both sides (Claude Sonnet 5.5, low effort), isolated sessions, a s
 | 12 dictated messages · three runs per message | No skill | ClearMind |
 |---|---|---|
 | Answers with correct content | 21 / 36 | **33 / 36** |
-| Average output tokens | 586 | **521** |
+| Average output tokens | 586 | **521 (-11 %) for better result** |
 
 On four long, real voice messages across three runs, ClearMind passed 9 of 12 attempts. The baseline passed 0 of 12. The original messages are private.
 
