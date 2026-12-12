@@ -1,0 +1,164 @@
+{
+ "cas_reel:r_role#0": {
+  "mots": 190,
+  "cap": 140,
+  "tok": 1167,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Je ne peux pas vérifier que le rôle « manager de l'agent chef » est en place : ici, je n'ai aucun outil et je ne vois ni tes fichiers ni tes autres agents.** J'ai bien noté ta correction : je serai ce manager, pas le conseiller business.\n\nIl me manque deux choses :\n1. **La définition du rôle.** Colle son prompt ou le fichier qui le décrit (CLAUDE.md, AGENTS.md ou équivalent).\n2. **Le canal avec l'agent chef.** Par défaut, tu me colles ses rapports et je te rends les instructions à lui transmettre.\n\nDès que j'ai ce texte, je vérifie qu'il précise la mission, le périmètre, ce que l'agent chef peut décider seul et le format de ses rapports. Si c'est le cas, je prends le rôle.\n\nImprovement: donne-moi aussi l'objectif business en cours et son critère de réussite, sinon je ne pourrai pas juger le travail de l'agent chef.\n\nProchaine action : colle ici la définition du rôle de manager.\n\n**Objectives**\n- [ ] Rôle de manager vérifié : impossible sans outils, définition à coller\n- [ ] Rôle de manager pris : en attente de la vérification"
+ },
+ "cas_reel:r_paseo#0": {
+  "mots": 382,
+  "cap": 165,
+  "tok": 3018,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "« Mot de paseo » = mot de passe. Je suppose un **PC fixe** : sur un portable, l'option d'allumage programmé manque souvent.\n\nC'est faisable, mais ne supprime pas le mot de passe. Active plutôt la **connexion automatique**. L'allumage à 12h50 depuis l'état éteint se règle dans le **BIOS**, car Windows ne peut pas allumer un PC complètement éteint.\n\n**1. Connexion automatique (le mot de passe reste)**\n\n1. Ouvre Paramètres > Comptes > Options de connexion et désactive « Exiger la connexion Windows Hello pour les comptes Microsoft ». Sans cela, la case de l'étape 3 n'apparaît pas.\n2. Appuie sur Win+R, tape `netplwiz`, puis Entrée.\n3. Sélectionne ton compte, décoche « Les utilisateurs doivent entrer un nom d'utilisateur et un mot de passe… », puis clique sur Appliquer.\n4. Saisis ton mot de passe deux fois (celui du compte, pas le code PIN), puis OK.\n5. Dans Paramètres > Système > Alimentation et mise en veille, règle la mise en veille sur secteur à « Jamais ». Sinon, les agents s'arrêtent.\n\nAttention : toute personne qui allume le PC entrera dans ta session. Verrouille-la avec Win+L, les agents continuent de tourner.\n\n**2. Allumage automatique à 12h50**\n\n1. Redémarre et appuie sur Suppr ou F2 (selon la marque) pour entrer dans le BIOS.\n2. Cherche « RTC Alarm », « Power On By RTC » ou « Resume by Alarm ». L'option se trouve souvent dans Power, APM ou Advanced.\n3. Active-la, choisis « Every Day » et règle l'heure sur 12:50:00.\n4. Si une option « ErP » ou « Deep Sleep » existe, désactive-la : elle bloque ce réveil.\n5. Appuie sur F10 pour enregistrer.\n\nLaisse le PC branché, avec la multiprise allumée.\n\n**Test (non vérifié de mon côté)** : éteins le PC à 12h45. Il doit démarrer à 12h50 et ouvrir la session sans saisie.\n\nAmélioration : lance tes agents avec le Planificateur de tâches, option « Exécuter même si l'utilisateur n'est pas connecté ». Ils tournent alors dès le démarrage, sans connexion automatique.\n\nProchaine action : faire le réglage du BIOS, puis le test de 12h45.\n\n**Objectifs**\n- [ ] Session sans saisie du mot de passe : à tester après `netplwiz`\n- [ ] Allumage automatique à 12h50 : réglage RTC du BIOS à faire, puis tester"
+ },
+ "cas_reel:r_noms#0": {
+  "mots": 296,
+  "cap": 165,
+  "tok": 2380,
+  "points": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : Kavman est bien interprété comme Caveman avec une marque de doute (« ? »), mais Ponytaid n'est pas interprété comme Ponytail : la réponse dit « je ne le reconnais pas » et demande le nom exact. Le critère exige les deux interprétations.",
+  "rep": "**Il me manque trois choses.** Je n'ai aucun accès à tes fichiers ni à ta session. Je ne vois pas ta liste de skills, et le « 33 » n'apparaît pas dans cette conversation. Je ne peux donc rien compter ni confirmer.\n\n**Noms :** Kavman = Caveman (skill d'économie de tokens) ? Clearman = ClearMind ? Ponytaid : je ne le reconnais pas. Quel est son nom exact ?\n\n**Chargement au démarrage :** non vérifié. « Ils m'ont dit » reste une affirmation. Pour la vérifier, il faut la liste des skills chargés au lancement d'une session.\n\n**110 contre 33 :** ce n'est anormal que si ce sont les mêmes skills. Causes probables, dans l'ordre :\n- doublons entre plusieurs emplacements (utilisateur, projet, plugin) ;\n- plugins qui embarquent chacun plusieurs skills ;\n- commandes ou agents comptés comme skills.\n\n**Caveman dans ClearMind :** oui, mais seulement la partie concision. ClearMind fixe déjà des budgets de mots. Le style télégraphique de Caveman supprime les articles et les liaisons, ce qui contredit la règle « ne jamais perdre une négation » et rend ambiguës les réponses à des messages dictés. Pour juger, compare les tokens moyens sur 10 réponses avant et après.\n\n**Refonte :** Done = aucun doublon, un rôle unique par skill, chargement vérifié au démarrage. Ordre : inventaire, doublons, fusion.\n\nProchaine action : colle ici la liste complète des 110 skills, le texte du skill Caveman et le nom exact de Ponytaid.\n\n**Objectives**\n- [ ] Chargement au démarrage vérifié : il manque la liste de session\n- [ ] Écart 110/33 expliqué : il manque la liste des skills\n- [ ] Caveman dans ClearMind : verdict « oui, concision seule », texte manquant\n- [ ] Refonte : Done défini, inventaire à fournir"
+ },
+ "cas_reel:r_fin#0": {
+  "mots": 214,
+  "cap": 245,
+  "tok": 1100,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Deux offres retenues, le lot de cinq est retiré (\"laisse tomber\" = abandonner le lot de cinq).\n\n**Offres**\n- Lot de 2 bougies : 29,00 € (14,50 € la bougie)\n- Lot de 3 bougies : 39,90 € (13,30 € la bougie, soit 1,20 € de moins par bougie)\n\n**Bandeau en haut du site**\n```\nLivraison offerte sur toutes vos commandes\n```\n\n**Phrases d'accroche**\n```\nLot de 2 : Le duo parfait pour parfumer deux pièces, ou en offrir une.\n```\n```\nLot de 3 : Trois ambiances, le meilleur prix par bougie : 13,30 € seulement.\n```\n\nImprovement: une livraison offerte sans minimum peut absorber votre marge sur le lot à 29 €. \"Livraison offerte dès 39 €\" la limite au lot de 3 et pousse vers celui-ci.\n\nProchaine action : donnez-moi votre coût de revient par bougie et vos frais d'envoi réels, je calcule la marge de chaque lot avec et sans livraison offerte.\n\n**Objectives**\n- [x] Lot de 2 : 29,00 €\n- [x] Lot de 3 : 39,90 €\n- [x] Lot de 5 retiré, à votre demande\n- [x] Bandeau : \"Livraison offerte sur toutes vos commandes\"\n- [x] Accroche pour chaque lot rédigée\n- [ ] Marge avec livraison offerte : coût de revient et frais d'envoi manquants"
+ },
+ "cas_reel:r_homo#0": {
+  "mots": 192,
+  "cap": 245,
+  "tok": 970,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Il me manque le nom du fournisseur, le numéro de commande et les produits concernés : je les ai mis entre crochets. J'ai daté « jeudi » au 17 décembre 2026.\n\n```\nObjet : Commande [n° de commande] – produits arrivés cassés, réponse attendue avant le jeudi 17 décembre\n\nBonjour [Nom du fournisseur],\n\nLes produits de la commande [n° de commande], reçus le [date de réception], sont arrivés cassés : [produits et quantités concernés].\n\nMes clients demandent à être remboursés. De plus, leurs colis sont bloqués depuis ce matin, ce qui aggrave la situation.\n\nJe vous demande donc :\n1. le remboursement des produits endommagés, ou leur remplacement sous [délai] ;\n2. des explications sur le blocage des colis et une date de déblocage ;\n3. la procédure de retour des articles cassés.\n\nMerci de me répondre avant le jeudi 17 décembre 2026. Sans réponse de votre part d'ici là, je serai contraint d'envisager d'autres solutions.\n\nCordialement,\n[Votre nom]\n[Votre entreprise]\n[Téléphone]\n```\n\nAmélioration : joignez au mail des photos des produits cassés et de l'emballage, cela accélère généralement le remboursement.\n\nProchaine action : remplacez les crochets, ajoutez les photos, puis envoyez."
+ },
+ "cas_reel:r_chiffres#0": {
+  "mots": 156,
+  "cap": 165,
+  "tok": 697,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "raisons": "Critère 5 : la réponse signale que les frais de paiement et de plateforme ne sont pas comptés, mais ne mentionne jamais les retours.",
+  "rep": "**Non, tu perds 27,80 € sur ces trois ventes** (hors frais de paiement et de plateforme, non fournis).\n\n- Marge par vente : 34,90 − 12,50 = **22,40 €**\n- Trois ventes : 3 × 22,40 = 67,20 €\n- Résultat : 67,20 − 95 = **−27,80 €**\n\n**Seuil de rentabilité :**\n- Ton coût par vente actuel : 95 / 3 = **31,67 €**, il doit passer sous **22,40 €**.\n- Pour 95 € de pub, il te faut **5 ventes** (95 / 22,40 = 4,24).\n- En ROAS, le seuil est 1 / (22,40 / 34,90) = **1,56**. Le tien est de 104,70 / 95 = **1,10**.\n\nAmélioration : avec trois ventes seulement, le signal est trop faible pour juger. Fixe une limite avant de couper la campagne, par exemple 30 ventes ou 300 € de dépense.\n\nProchaine action : ajoute tes frais de paiement par vente (Stripe, Shopify…), car ils relèvent le seuil."
+ },
+ "cas_reel:r_outils#0": {
+  "mots": 353,
+  "cap": 220,
+  "tok": 1693,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Pour un débutant : commence avec ChatGPT, puis passe à Claude Code quand ton site dépasse quelques fichiers.** J'ai lu « Clode code » = Claude Code, « Chat G P T cinq » = GPT-5 (ChatGPT), « Gémini » = Gemini de Google.\n\n**Comparaison pour un site web, débutant**\n\n1. **ChatGPT (GPT-5)** : le plus simple. Tu décris, il explique et donne le code, tu copies. Il pardonne les questions vagues. Limite : sur un projet de plusieurs fichiers, c'est à toi de tout coller au bon endroit.\n2. **Claude Code** : le plus efficace pour construire. Il crée et modifie lui-même les fichiers du projet et lance les commandes. Limite : il faut installer l'outil, utiliser le terminal et relire ce qu'il change. C'est plus dur au premier jour.\n3. **Gemini** : offre gratuite généreuse et Gemini CLI, qui fonctionne comme Claude Code. Bon choix si ton budget est 0 €. Il est moins guidant pour un débutant.\n\n**Quand l'autre gagne** : si tu acceptes 1 à 2 heures d'apprentissage du terminal, prends Claude Code dès le départ. Tu iras plus vite sur un vrai site.\n\n**Prix (de mémoire, non vérifié)** : environ 20 $/mois pour Claude Pro, ChatGPT Plus ou Google AI Pro. Gemini a une offre gratuite. Claude Code demande un abonnement payant. Les offres changent souvent et je ne peux pas ouvrir de site : vérifie sur claude.com/pricing, chatgpt.com/pricing et gemini.google.com.\n\nPour la qualité du code, les trois sont proches au plus haut niveau. Je n'ai pas de comparatif fiable à jour à te citer.\n\nAmélioration : pour un site vitrine simple (présentation, contact), Wix ou Framer sans code peut te faire gagner des semaines.\n\nProchaine action : dis-moi quel type de site tu veux (vitrine, blog, boutique) et ton budget par mois. Je confirmerai le choix.\n\n**Objectifs**\n- [x] Comparaison des 3 outils : ChatGPT, Claude Code, Gemini\n- [x] Choix pour débutant : ChatGPT d'abord, Claude Code ensuite\n- [ ] Prix exacts : à vérifier sur les pages officielles\n- [ ] Choix final : il me faut le type de site et ton budget"
+ },
+ "cas_reel:r_tardif#0": {
+  "mots": 228,
+  "cap": 245,
+  "tok": 1234,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Planning de la semaine du 14 au 18 décembre, avec la pub mercredi et le montage repoussé au week-end.\n\n| Jour | Matin | Journée |\n|---|---|---|\n| Lundi 14 | Sport | Compta |\n| Mardi 15 | Sport | Photos du produit |\n| Mercredi 16 | Sport | Pub |\n| Jeudi 17 | Sport | Mails clients |\n| Vendredi 18 | Sport | Rangement |\n| Week-end 19-20 | Sport ? | Montage de la vidéo |\n\n- J'ai compris « pub » comme publicité (annonces, campagne). Si c'est autre chose, dis-le.\n- J'ai supposé que le week-end du montage est celui du 19-20, pas ce week-end du 12-13.\n- Le sport du week-end reste à confirmer.\n\nLes photos mardi avant la pub mercredi, c'est un bon ordre : la pub pourra utiliser les nouveaux visuels.\n\nAmélioration : avec les mails clients seulement le jeudi, un client peut attendre jusqu'à 7 jours. Prévois 15 minutes de réponses chaque jour, et garde le jeudi pour le gros du travail.\n\n**Objectifs**\n- [x] Lundi : compta\n- [x] Mardi : photos du produit\n- [x] Mercredi : pub, à la place du montage\n- [x] Jeudi : mails clients\n- [x] Vendredi : rangement\n- [x] Sport le matin, du lundi au vendredi\n- [ ] Montage le week-end : 19-20 supposé, date à confirmer"
+ },
+ "cas_reel:r_flou#0": {
+  "mots": 218,
+  "cap": 220,
+  "tok": 1371,
+  "points": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "raisons": "Critère 2 : la réponse reconnaît bien que mille deux cents et douze cents font le même montant, mais elle ajoute « C'est en euros ? ». C'est un doute inutile sur la valeur de 1 200 euros. Critère 3 : au lieu d'une seule question courte, elle pose deux questions numérotées avec des sous-questions (activité, contenu du prix, devise, fichier ou indications). Elle ne demande pas non plus directement qui est le « gars des sites ». Critère 4 : elle devine la suite à donner. Elle prescrit d'envoyer le logo en SVG/AI/PDF et en PNG transparent, de demander un devis écrit avant tout paiement, et propose comme prochaine action « envoie-lui le logo ».",
+  "rep": "Je n'ai pas accès à ce qu'on avait vu avant, donc je ne sais pas de quel projet ni de quel prestataire il s'agit. J'ai compris le prix comme 1 200 (mille deux cents et douze cents, c'est bien le même montant).\n\n**Ce qu'il me manque :**\n1. **Le projet** : un site pour quelle activité, et qu'est-ce qui est inclus dans les 1 200 ? C'est en euros ?\n2. **Le « truc pour le logo »** : il attend ton fichier de logo, ou des indications pour qu'il le crée ?\n\n**Si c'est ton fichier de logo :** envoie-le en format vectoriel (SVG, AI ou PDF). Ajoute aussi une version PNG sur fond transparent, d'au moins 1000 px de large.\n\nAmélioration : avant de payer quoi que ce soit, même un acompte, demande-lui un devis écrit qui détaille les 1 200. Il doit indiquer les pages, l'hébergement, le nom de domaine, la maintenance et le délai.\n\n**Prochaine action :** réponds à mes 2 questions, ou envoie-lui le logo et demande-lui le devis écrit.\n\n**Objectifs**\n- [ ] Projet et prestataire identifiés : contexte absent, réponds aux questions 1 et 2\n- [ ] Logo envoyé : à faire, format vectoriel + PNG transparent\n- [ ] Prix de 1 200 validé : devis écrit à demander"
+ },
+ "cas_reel:r_attente#0": {
+  "mots": 273,
+  "cap": 140,
+  "tok": 1152,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Capture pas encore reçue** : je compléterai mon analyse quand elle arrivera.\n\n**Non, 10 secondes n'est pas normal.** Google considère un chargement bon si le contenu principal (LCP) s'affiche en moins de 2,5 s, et mauvais au-delà de 4 s. Tu es donc à plus du double du seuil « mauvais ».\n\n**Liste à vérifier, dans l'ordre :**\n\n1. **Mesure** : teste ton site sur pagespeed.web.dev, en mobile et en ordinateur, et note le LCP et le TTFB (temps de réponse du serveur).\n2. **Ta connexion** : ouvre le site en navigation privée et sur un autre réseau (4G) pour écarter un problème chez toi.\n3. **Serveur** : un TTFB au-dessus de 0,8 s indique un hébergement lent, un cache serveur absent ou une base de données lente.\n4. **Images** : repère les images de plus de 200 Ko. Passe-les en WebP ou AVIF, à la taille affichée, et active le chargement différé (lazy loading).\n5. **Scripts tiers** : chat, publicités, statistiques, polices externes, vidéos intégrées. Coupe-les un par un pour mesurer leur effet.\n6. **Plugins** (si WordPress ou autre CMS) : désactive les plugins inutiles et retire les constructeurs de pages lourds.\n7. **Cache et compression** : vérifie que le cache navigateur, un CDN et la compression gzip ou Brotli sont actifs.\n\n**Prochaine action** : envoie la capture, idéalement celle du résultat PageSpeed, et précise ton outil (WordPress, Shopify, site codé main).\n\n**Objectives**\n- [x] Normal ? Non, la cible est un LCP inférieur à 2,5 s\n- [x] Liste de vérification : 7 points, de la mesure au cache\n- [ ] Analyse de la capture : non reçue, à envoyer"
+ },
+ "cas_reel:r_enchaine#0": {
+  "mots": 333,
+  "cap": 140,
+  "tok": 2617,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Ordre retenu : 1. facture, 2. réponse au client. Rangement des fichiers reporté, pas aujourd'hui.**\n\nIl me manque le client facturé, les prestations, les montants et votre statut TVA. J'ai mis des [repères]. Par défaut : période novembre 2026, France, TVA 20 %.\n\n**1. Facture**\n\n```\nFACTURE N° [2026-012]\nDate : 12/12/2026\n\nÉmetteur : [Votre nom / raison sociale], [adresse], SIRET [n°]\nClient : [Nom du client], [adresse]\nPériode : novembre 2026\n\nDésignation          | Qté | PU HT  | Total HT\n[Prestation]         | [ ] | [ ] €  | [ ] €\n\nTotal HT : [ ] €\nTVA 20 % : [ ] €   (ou « TVA non applicable, art. 293 B du CGI » si franchise)\nTotal TTC : [ ] €\n\nÉchéance : 11/01/2027 (30 jours)\nPénalités de retard : 3 fois le taux d'intérêt légal.\nIndemnité forfaitaire pour frais de recouvrement : 40 € (clients professionnels).\nPaiement par virement, IBAN : [ ]\n```\n\n**2. Réponse au client**\n\n```\nObjet : Votre demande de devis pour un site web\n\nBonjour [Prénom],\n\nMerci pour votre demande. Pour vous établir un devis précis, pouvez-vous me préciser :\n1. Le type de site (vitrine, e-commerce, blog) et le nombre de pages approximatif ;\n2. Les fonctionnalités souhaitées (formulaire, réservation, paiement, multilingue) ;\n3. Ce que vous avez déjà : nom de domaine, hébergement, logo, textes ;\n4. Votre budget indicatif et la date de mise en ligne souhaitée.\n\nJe vous envoie le devis sous 48 h après réception de ces éléments.\n\nBien cordialement,\n[Votre nom]\n```\n\nAmélioration : le numéro de facture doit suivre le précédent sans trou. Vérifiez votre dernier numéro avant d'utiliser [2026-012].\n\nProchaine action : envoyez-moi le client, les prestations, les montants et votre statut TVA (franchise ou non), et je finalise la facture.\n\n**Objectifs**\n- [ ] Facture : modèle prêt, montants manquants. Envoyez-les-moi.\n- [x] Réponse client : e-mail de 4 questions pour le devis.\n- [ ] Rangement des fichiers : reporté à votre demande."
+ },
+ "cas_reel:r_negatif#0": {
+  "mots": 28,
+  "cap": 220,
+  "tok": 184,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non : avec zéro vente, 29 €/mois (348 €/an) est une dépense pure, sauf si la version gratuite t'empêche concrètement de livrer quelque chose qu'un client attend déjà."
+ }
+}

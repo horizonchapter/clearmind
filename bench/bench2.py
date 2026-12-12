@@ -34,10 +34,10 @@ def ask(system, user):
         open(sp, 'w', encoding='utf-8').write(system)
     for essai in range(2):
         try:
-            r = subprocess.run(['claude', '-p', '--model', 'claude-sonnet-5-5', '--effort', 'low', '--system-prompt-file', sp,
+            r = subprocess.run(['claude', '-p', '--model', 'claude-opus-5-5', '--effort', 'high', '--system-prompt-file', sp,
                                 '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', '--tools', '',
                                 '--no-session-persistence', '--output-format', 'json'], input=user, capture_output=True,
-                               text=True, encoding='utf-8', cwd=H, env=env, timeout=240, shell=(os.name == 'nt'))
+                               text=True, encoding='utf-8', cwd=H, env=env, timeout=600, shell=(os.name == 'nt'))
             d = json.loads(r.stdout)
             if d.get('is_error'):
                 if limite(d.get('result')):
