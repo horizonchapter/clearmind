@@ -48,7 +48,7 @@ One dictated message with a corrected date, a corrected price, a chaser to write
 |:---|:---|:---|
 | **The missing email** | Mentioned in the second section | **The first line of the answer** |
 | **What is still open** | No summary | **Checklist, one line per request** |
-| **Length** | 279 words | **203 words** |
+| **Length** | 279 words - Messy | **247 words - Structured** |
 | **Full answer** | [Read](examples/english-without-skill.md) | [Read](examples/english-with-clearmind.md) |
 
 Both kept 450 and noticed that the 19th is a Saturday. The difference is that with ClearMind you can see at a glance what is done and what is waiting on you:
