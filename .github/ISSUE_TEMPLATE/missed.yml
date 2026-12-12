@@ -1,0 +1,27 @@
+name: It missed something
+description: A request dropped, a correction ignored, a made-up detail
+labels: [bug]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: What you sent
+      description: Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Agent and model

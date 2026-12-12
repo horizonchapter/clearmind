@@ -1,86 +1,183 @@
-# ClearMind
+<p align="center">
+  <img src="assets/banner.png" width="100%" alt="ClearMind: say it messy, miss nothing">
+</p>
 
-A skill for people who talk to their AI by voice, in long messy blocks, and are tired of the AI forgetting half of it.
+<h1 align="center">ClearMind</h1>
 
-You dictate 30 lines: a price you corrected twice, an attachment you forgot, three side questions, one "I'll send the logo tomorrow". ClearMind makes the agent list every request, keep the last correction, say what is missing, answer each item in order, and end with a checklist of what is actually done.
+<p align="center"><em>Say it messy. Miss nothing.</em></p>
 
-Works with Claude Code, Claude apps, and any agent that reads `SKILL.md`. One folder, no code to run.
+<p align="center">
+  <a href="https://github.com/horizonchapter/clearmind/stargazers"><img src="https://img.shields.io/github/stars/horizonchapter/clearmind?style=flat-square&labelColor=060A14&color=2F5BFF&label=stars" alt="Stars"></a>
+  <a href="https://github.com/horizonchapter/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/horizonchapter/clearmind?style=flat-square&labelColor=060A14&color=2F5BFF&label=release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8E9AB2?style=flat-square&labelColor=060A14" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/format-SKILL.md-8E9AB2?style=flat-square&labelColor=060A14" alt="SKILL.md format">
+</p>
 
-## What changes
+<p align="center">
+  <a href="#-install">Install</a> · <a href="#-before-and-after">Before and after</a> · <a href="#-numbers">Numbers</a> · <a href="#-faq">FAQ</a>
+</p>
 
-| Without | With ClearMind |
+---
+
+I talk to my AI by voice. Long blocks, three topics at once, a price I correct halfway through, a file I swear I attached. The answer would cover the first few things and quietly drop the rest.
+
+ClearMind is the skill I wrote to stop that. It makes the agent list every request, keep your last correction, say what is missing, answer in your order, and end with a checklist of what is actually done.
+
+```bash
+npx skills add horizonchapter/clearmind
+```
+
+## ✦ Before and after
+
+The message, dictated in one go:
+
+> ok so um I'm sending you everything at once, the client wants the mockup for Friday, well the 18th, no wait the 19th sorry, he said 450 euros for the home page, not 540, 450. Then I need to chase the other guy who hasn't paid the 800 euro invoice, it's been 5 weeks, something firm but not threatening. I attached his last email so check what he said. Also I had an idea for a recipe app but that's for later. And my car makes a weird noise when I brake, should I worry
+
+No email was attached. Real outputs, same model, unedited:
+
+<table>
+<tr><th width="50%">Without the skill (279 words)</th><th width="50%">With ClearMind (224 words)</th></tr>
+<tr valign="top"><td>
+
+Starts with the mockup. The missing email shows up in the second section, under the invoice. No summary of what is still open.
+
+[Read the full answer](examples/english-without-skill.md)
+
+</td><td>
+
+First line: "His last email isn't attached, so paste it here." Ends with this:
+
+```
+Objectives
+- [ ] Mockup, 450 €: due the 19th (Saturday), confirm the day.
+- [x] Chaser, 800 €, 5 weeks: firm draft above.
+- [ ] His last email: missing, paste it.
+- [ ] Recipe app: parked until you want it.
+- [x] Brake noise: garage within days; stop driving if warning signs.
+```
+
+[Read the full answer](examples/english-with-clearmind.md)
+
+</td></tr>
+</table>
+
+One run each, so read it as an illustration. The measurements are below. A longer example in French: [examples/french-before-after.md](examples/french-before-after.md).
+
+## ✦ What it changes
+
+| You do this | It is written to |
 |---|---|
-| Answers the first three requests, drops the fifth | One numbered answer per request, in your order |
-| Keeps the price you said first | The last self-correction wins, everywhere |
-| Guesses an attachment you never sent | Says first: "I did not receive it" |
-| "Great idea!" | Verdict first, one real strength, what would change the verdict |
-| 400 words, emojis, headings | Short blocks, plain words, numbered steps (ADHD and autism friendly) |
-| "Done" with nothing behind it | Checklist: `[x]` with one line of proof, `[ ]` with the reason and next action |
+| Fire off six requests in one message | Answer all six, in your order |
+| Say "540, no, 450" | Use 450 everywhere |
+| Mention an attachment you never sent | Say so first, not guess the content |
+| Give a date that falls on the wrong day | Flag it |
+| Dictate "pass word" | Read "password" and tell you it did |
+| Ask "good idea, right?" | Give a verdict, one real strength, and what would change it |
+| Ask for a fix | Say "done" only with proof, otherwise "not checked" |
 
-Real before/after on a dictated message: [examples/before-after.md](examples/before-after.md).
+Replies stay short, with plain words and numbered steps. That helps a lot if long walls of text lose you.
 
-## Results
+## ✦ Numbers
 
-Method, cases and raw answers are in [bench/](bench/). Same model (Claude Sonnet 5.5, low effort), isolated sessions, a separate judge that only scores content, length counted by script ([rules](bench/RULES.md)). The large runs were made on a pre-release build; the released file was retested once on the realistic set.
+Same model on both sides (Claude Sonnet 5.5, low effort), isolated sessions, a separate judge that only scores content, length counted by a script.
 
-**76 cases** (50 general cases, 14 long dictated messages, 12 dictation reversals such as "no wait, I mean..."):
-
-| Setup | Cases passed (content and length) | Answers with every content criterion met | Average words | Passes |
-|---|---|---|---|---|
-| No skill | 25 / 76 | 54 / 76 | 205 | 1 |
-| ClearMind (pre-release) | **52 / 76** | **185 / 228 (81 %)** | **116** | 3, majority |
-
-**Realistic dictation** (12 sentences written the way a real user dictates: misheard names, numbers spoken in words, a withdrawal at the end of the message, vague references to things the AI has not seen):
-
-| Setup | Content correct | Passes |
+| 76 test cases | No skill | ClearMind |
 |---|---|---|
-| No skill | 21 / 36 answers | 3 |
-| ClearMind (pre-release) | 30 / 36 answers | 3 |
-| ClearMind 1.0.0 (released file) | 11 / 12 answers, 138 words on average | 1 |
+| Cases passed (content and length) | 25 / 76 | **52 / 76** |
+| Answers with every criterion met | 54 / 76 (71 %) | **185 / 228 (81 %)** |
+| Average words per answer | 205 | **116** |
 
-On 4 long messages really dictated by a heavy voice-dictation user (pasted as they came, 3 passes = 12 answers, not published for privacy, so not reproducible from this repo): **7 / 12** with ClearMind (pre-release) against **0 / 12** without.
+| 12 dictated sentences | No skill | ClearMind |
+|---|---|---|
+| Answers with correct content | 21 / 36 | **30 / 36** |
 
-Why these rules: research on dictation shows the errors are homophones, proper names and numbers, and that AI "correction" breaks those most often ([Should We Type or Talk to LLM Agents?](https://arxiv.org/abs/2608.03970), [text-only LLM correctors break correct transcripts](https://arxiv.org/abs/2610.30385), [AssemblyAI on transcript correction](https://www.assemblyai.com/blog/best-llm-transcript-correction)). So ClearMind reads a doubtful word as the likeliest one, shows its reading in a few words, and never swaps a name, number or date silently.
+On 4 long messages dictated for real by a heavy voice user: 7 / 12 with ClearMind, 0 / 12 without (not published, they are private).
 
-What these numbers do not prove:
-- Noise is about plus or minus 3 cases between two passes of the same skill.
-- Rules were tuned on part of these cases.
-- One model, one judge, cases written by the author (French, voice-dictation style). No human rating yet.
-- 52 / 76 is not "perfect": about one answer in five still misses a content criterion, and about one in seven is longer than its cap.
+Read these with care:
 
-## Install
+- ClearMind was measured on a pre-release build over 3 passes (the no-skill 76-case run is 1 pass). The released file was retested once on the 12 sentences: 11 / 12.
+- Two passes of the same skill can differ by about 3 cases.
+- Some rules were tuned on part of these cases. One model, one judge, cases written by me, in French.
+- It still misses things: about one answer in five fails a content criterion.
 
-Claude Code:
+Cases, raw answers and the runner are in [bench/](bench/).
+
+## ✦ Install
+
+**Any agent that supports skills** (Claude Code, Codex, Cursor and others):
+
+```bash
+npx skills add horizonchapter/clearmind
 ```
-git clone https://github.com/horizonchapter/clearmind && cd clearmind
-mkdir -p ~/.claude/skills/clearmind
-cp SKILL.md ~/.claude/skills/clearmind/SKILL.md
-cp -r references ~/.claude/skills/clearmind/
-```
-Other agents: put `SKILL.md` where your agent loads skills, or paste it as a system prompt.
 
-Size: about 9,900 characters, loaded once per session. Say "normal mode" to switch the layout off.
-
-## How it works
-
-Four short sections: Read, Think, Reach the goal and prove it, Reply. The thinking methods are named (Rogers, Feynman, Einstein, Munger, Kahneman, Disney) so the agent applies them silently and only reports what changes an action. They work in any field. `references/` holds extra material opened only when needed.
-
-## Run the tests yourself
+**Claude Code, as a plugin:**
 
 ```
-cd bench
-BENCH_GO=1 python bench2.py ../SKILL.md my-run cases/cas50.json,cases/pave.json 3
+/plugin marketplace add horizonchapter/clearmind
+/plugin install clearmind@clearmind
 ```
-Needs the `claude` CLI. Pass `-` instead of the skill path to test without a skill. A case passes when every content criterion passes and the answer stays under its word cap, in the majority of passes.
 
-## FAQ
+**Claude.ai or the Claude app:** download `clearmind.zip` from the [latest release](https://github.com/horizonchapter/clearmind/releases/latest) and upload it in your skills settings.
 
-**Does it make answers shorter?** Yes: 116 words on average against 205 without a skill, on the same 76 cases. It never cuts a requested item, a proof or a warning, so long messages stay long.
+**By hand:**
 
-**Will it agree with me?** No. Verdict first, then why. It concedes only when you give a new fact.
+```bash
+git clone https://github.com/horizonchapter/clearmind
+mkdir -p ~/.claude/skills
+cp -r clearmind/skills/clearmind ~/.claude/skills/
+```
 
-**Does it work in other languages?** It answers in your language, labels included. The test cases are French.
+The numbers above come from Claude. Other agents read the same `SKILL.md`, but I have not benchmarked them.
 
-## License
+## ✦ Use it
 
-MIT.
+Talk as usual. To load it at the start of every session, add one line to your `CLAUDE.md` or `AGENTS.md`:
+
+```
+Use the clearmind skill at session start and after compaction.
+```
+
+Say "normal mode" to drop the layout.
+
+## ✦ How it works
+
+One file, about 9,900 characters, four sections: **Read**, **Think**, **Reach the goal and prove it**, **Reply**.
+
+The thinking part borrows from people who were good at it (Rogers, Feynman, Einstein, Munger, Kahneman, Disney). The agent applies them quietly and only tells you what changes your next move. `references/` holds extra material, opened only when needed.
+
+Why so much care about misheard words: in dictation the errors are homophones, names and numbers, and AI "cleanup" tends to break exactly those ([study](https://arxiv.org/abs/2608.03970), [study](https://arxiv.org/abs/2610.30385)).
+
+## ✦ FAQ
+
+**I don't use voice. Is it still useful?** Yes, for any message with several requests.
+
+**Will my answers get shorter?** On average, 116 words against 205. It never cuts a requested item, a proof or a warning, so a long message still gets a full answer.
+
+**Will it just agree with me?** It is written not to. Verdict first, and it holds its position until you bring a new fact.
+
+**Other languages?** It answers in yours, labels included.
+
+**Does it cost tokens?** Yes, a little: the file is loaded once per session.
+
+## ✦ Contributing
+
+The best contribution is a message it got wrong. [Open an issue](https://github.com/horizonchapter/clearmind/issues/new/choose) with what you sent (remove anything private), what you got and what you expected. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## ✦ More from Horizon Chapter
+
+[memoire-relais](https://github.com/horizonchapter/memoire-relais) · [filtre-ia](https://github.com/horizonchapter/filtre-ia) · [decision-business](https://github.com/horizonchapter/decision-business) · [all projects](https://github.com/horizonchapter)
+
+## ✦ Star history
+
+<a href="https://www.star-history.com/#horizonchapter/clearmind&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=horizonchapter/clearmind&type=Date&theme=dark">
+    <img alt="Star history chart for horizonchapter/clearmind" src="https://api.star-history.com/svg?repos=horizonchapter/clearmind&type=Date">
+  </picture>
+</a>
+
+If ClearMind saved you from repeating yourself, a star helps other people find it.
+
+## ✦ License
+
+[MIT](LICENSE)

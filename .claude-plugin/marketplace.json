@@ -1,0 +1,22 @@
+{
+  "name": "clearmind",
+  "owner": {
+    "name": "Horizon Chapter"
+  },
+  "metadata": {
+    "description": "Makes your AI agent catch every request in a long, messy, voice-dictated message: keeps your last correction, flags what's missing, answers short, proves it's done."
+  },
+  "plugins": [
+    {
+      "name": "clearmind",
+      "source": "./",
+      "description": "Makes your AI agent catch every request in a long, messy, voice-dictated message: keeps your last correction, flags what's missing, answers short, proves it's done.",
+      "category": "productivity",
+      "tags": [
+        "skill",
+        "voice-dictation",
+        "prompting"
+      ]
+    }
+  ]
+}
