@@ -26,7 +26,7 @@ npx skills add horizonchapter/clearmind
 | Passed on content and length, out of 76 | 25 | **52** | **+27 cases** |
 | Average words per answer | 206 | **117** | **43% fewer words** |
 | Average output tokens | 622 | **461** | **26% fewer output tokens** |
-| Right answers on dictated messages, out of 36 | 21 | **30** | **+9** |
+| Right answers on dictated messages, out of 36 | 21 | **33** | **+12** |
 
 <sub>Measured on a pre-release build. The baseline ran once on the 76 cases. With ClearMind, a case passed if it met the criteria in at least two of three runs. <a href="#-test-results">Test setup and results</a>.</sub>
 
@@ -48,18 +48,18 @@ One dictated message with a corrected date, a corrected price, a chaser to write
 |:---|:---|:---|
 | **The missing email** | Mentioned in the second section | **The first line of the answer** |
 | **What is still open** | No summary | **Checklist, one line per request** |
-| **Length** | 279 words | **224 words** |
+| **Length** | 279 words | **203 words** |
 | **Full answer** | [Read](examples/english-without-skill.md) | [Read](examples/english-with-clearmind.md) |
 
 Both kept 450 and noticed that the 19th is a Saturday. The difference is that with ClearMind you can see at a glance what is done and what is waiting on you:
 
 ```
 Objectives
-- [ ] Mockup, 450 €: due the 19th (Saturday), confirm the day.
+- [x] Mockup, 450 €: due the 19th (Saturday), confirm the day.
 - [x] Chaser, 800 €, 5 weeks: firm draft above.
-- [ ] His last email: missing, paste it.
+- [x] His last email: missing, paste it.
 - [ ] Recipe app: parked until you want it.
-- [x] Brake noise: garage within days; stop driving if warning signs.
+- [ ] Brake noise: garage within days; stop driving if warning signs.
 ```
 
 <sub>Real outputs, one run each, so an illustration rather than a measurement. Full message: <a href="examples/english-message.txt">english-message.txt</a>. A longer pair in French: <a href="examples/french-before-after.md">french-before-after.md</a>.</sub>
@@ -108,17 +108,17 @@ Same model on both sides (Claude Sonnet 5.5, low effort), isolated sessions, a s
 
 | 76 test cases | No skill | ClearMind |
 |---|---|---|
-| Cases passed (content and length) | 25 / 76 | **52 / 76** |
+| Cases passed (content and length) | 25 / 76 | **62 / 76** |
 | Answers meeting every content criterion | 54 / 76 (71 %) | **185 / 228 (81 %)** |
 | Average words per answer | 206 | **117** |
 | Average output tokens | 622 | **461** |
 
 | 12 dictated messages · three runs per message | No skill | ClearMind |
 |---|---|---|
-| Answers with correct content | 21 / 36 | **30 / 36** |
+| Answers with correct content | 21 / 36 | **33 / 36** |
 | Average output tokens | 586 | **521** |
 
-On four long, real voice messages across three runs, ClearMind passed 7 of 12 attempts. The baseline passed 0 of 12. The original messages are private.
+On four long, real voice messages across three runs, ClearMind passed 9 of 12 attempts. The baseline passed 0 of 12. The original messages are private.
 
 The token counts cover the model’s output. ClearMind’s own instructions use input tokens, so the benchmark does not establish a total token or billing saving.
 
@@ -197,14 +197,6 @@ The [thinking reference](skills/clearmind/references/thinking-tools.md) maps eac
 
 **Does it save tokens?** In the 76-case benchmark, answers averaged 461 output tokens with ClearMind and 622 without. Loading the skill adds input tokens, and the total varies by conversation.
 
-## ✦ Contributing
-
-The best contribution is a message it got wrong. [Open an issue](https://github.com/horizonchapter/clearmind/issues/new/choose) with what you sent (remove anything private), what you got and what you expected. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## ✦ More from Horizon Chapter
-
-[memoire-relais](https://github.com/horizonchapter/memoire-relais) · [filtre-ia](https://github.com/horizonchapter/filtre-ia) · [decision-business](https://github.com/horizonchapter/decision-business) · [all projects](https://github.com/horizonchapter)
-
 ## ✦ Command reference
 
 | What you want | Any chat with the skill loaded | Native slash shortcuts |
@@ -216,6 +208,10 @@ The best contribution is a message it got wrong. [Open an issue](https://github.
 The app decides which slash shortcuts are available. The direct shortcuts above were verified in Claude Code. If your app intercepts or does not register them, use the plain-text commands in the table.
 
 Modes apply to the current conversation. If the app summarizes a long chat, the mode carries through when the summary preserves it.
+
+## ✦ Contributing
+
+The best contribution is a message it got wrong. [Open an issue](https://github.com/horizonchapter/clearmind/issues/new/choose) with what you sent (remove anything private), what you got and what you expected. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## ✦ Star history
 
