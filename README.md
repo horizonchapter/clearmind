@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/clearmind-waveform.png" width="360" alt="ClearMind">
+  <img src="assets/clearmind-waveform-transparent.png" width="360" alt="ClearMind">
 </p>
 
 <p align="center">A model-independent skill for voice dictation. Speak naturally and get a shorter, structured answer that keeps your requests, corrections and next steps.</p>
