@@ -4,48 +4,56 @@
 
 <h1 align="center">ClearMind</h1>
 
-<p align="center"><em>Say it messy. Miss nothing.</em></p>
+<p align="center"><strong>You talk in a mess. Built so your AI agent answers every part of it.</strong><br>
+One skill file for long, messy, voice-dictated messages.</p>
 
 <p align="center">
-  <a href="https://github.com/horizonchapter/clearmind/stargazers"><img src="https://img.shields.io/github/stars/horizonchapter/clearmind?style=flat-square&labelColor=060A14&color=2F5BFF&label=stars" alt="Stars"></a>
   <a href="https://github.com/horizonchapter/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/horizonchapter/clearmind?style=flat-square&labelColor=060A14&color=2F5BFF&label=release" alt="Release"></a>
+  <a href="bench/"><img src="https://img.shields.io/badge/tested-76%20cases-2F5BFF?style=flat-square&labelColor=060A14" alt="Tested on 76 cases"></a>
+  <img src="https://img.shields.io/badge/runs%20code-none-2F5BFF?style=flat-square&labelColor=060A14" alt="The skill runs no code">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8E9AB2?style=flat-square&labelColor=060A14" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/format-SKILL.md-8E9AB2?style=flat-square&labelColor=060A14" alt="SKILL.md format">
 </p>
 
 <p align="center">
-  <a href="#-install">Install</a> · <a href="#-before-and-after">Before and after</a> · <a href="#-numbers">Numbers</a> · <a href="#-faq">FAQ</a>
+  <a href="#-install">Install</a> · <a href="#-see-the-difference">See the difference</a> · <a href="#-who-it-is-for">Who it is for</a> · <a href="#-whats-inside">What's inside</a> · <a href="#-numbers">Numbers</a> · <a href="#-faq">FAQ</a>
 </p>
-
----
-
-I talk to my AI by voice. Long blocks, three topics at once, a price I correct halfway through, a file I swear I attached. The answer would cover the first few things and quietly drop the rest.
-
-ClearMind is the skill I wrote to stop that. It makes the agent list every request, keep your last correction, say what is missing, answer in your order, and end with a checklist of what is actually done.
 
 ```bash
 npx skills add horizonchapter/clearmind
 ```
 
-## ✦ Before and after
+<div align="center">
 
-The message, dictated in one go:
+| Same model (Claude Sonnet 5.5) | Without | With ClearMind | Difference |
+|:---|:---:|:---:|:---:|
+| Test cases passed, out of 76 | 25 | **52** | **2x more** |
+| Average words per answer | 205 | **116** | **43% shorter** |
+| Right answers on dictated messages, out of 36 | 21 | **30** | **+9** |
 
-> ok so um I'm sending you everything at once, the client wants the mockup for Friday, well the 18th, no wait the 19th sorry, he said 450 euros for the home page, not 540, 450. Then I need to chase the other guy who hasn't paid the 800 euro invoice, it's been 5 weeks, something firm but not threatening. I attached his last email so check what he said. Also I had an idea for a recipe app but that's for later. And my car makes a weird noise when I brake, should I worry
+<sub>Measured on a pre-release build. The 76-case run without the skill is 1 pass, the others are 3. <a href="#-numbers">Method and limits</a>.</sub>
 
-No email was attached. Real outputs, same model, unedited:
+</div>
 
-<table>
-<tr><th width="50%">Without the skill (279 words)</th><th width="50%">With ClearMind (224 words)</th></tr>
-<tr valign="top"><td>
+---
 
-Starts with the mockup. The missing email shows up in the second section, under the invoice. No summary of what is still open.
+I talk to my AI by voice. Long blocks, three topics at once, a price I correct halfway through, a file I swear I attached. The answer would cover the first few things and quietly drop the rest.
 
-[Read the full answer](examples/english-without-skill.md)
+ClearMind is the skill I wrote to stop that.
 
-</td><td>
+## ✦ See the difference
 
-First line: "His last email isn't attached, so paste it here." Ends with this:
+One dictated message with a corrected date, a corrected price, a chaser to write, an email that was never attached, an app idea and a brake noise:
+
+> "…the client wants the mockup for Friday, well the 18th, no wait the 19th sorry, he said 450 euros for the home page, not 540, 450. Then I need to chase the other guy who hasn't paid the 800 euro invoice… I attached his last email so check what he said…"
+
+| | Without the skill | With ClearMind |
+|:---|:---|:---|
+| **The missing email** | Mentioned in the second section | **The first line of the answer** |
+| **What is still open** | No summary | **Checklist, one line per request** |
+| **Length** | 279 words | **224 words** |
+| **Full answer** | [Read](examples/english-without-skill.md) | [Read](examples/english-with-clearmind.md) |
+
+Both kept 450 and noticed that the 19th is a Saturday. The difference is that with ClearMind you can see at a glance what is done and what is waiting on you:
 
 ```
 Objectives
@@ -56,12 +64,7 @@ Objectives
 - [x] Brake noise: garage within days; stop driving if warning signs.
 ```
 
-[Read the full answer](examples/english-with-clearmind.md)
-
-</td></tr>
-</table>
-
-One run each, so read it as an illustration. The measurements are below. A longer example in French: [examples/french-before-after.md](examples/french-before-after.md).
+<sub>Real outputs, one run each, so an illustration rather than a measurement. Full message: <a href="examples/english-message.txt">english-message.txt</a>. A longer pair in French: <a href="examples/french-before-after.md">french-before-after.md</a>.</sub>
 
 ## ✦ What it changes
 
@@ -75,7 +78,38 @@ One run each, so read it as an illustration. The measurements are below. A longe
 | Ask "good idea, right?" | Give a verdict, one real strength, and what would change it |
 | Ask for a fix | Say "done" only with proof, otherwise "not checked" |
 
-Replies stay short, with plain words and numbered steps. That helps a lot if long walls of text lose you.
+## ✦ Who it is for
+
+| If you… | ClearMind gives you |
+|:---|:---|
+| **Dictate** your messages (Wispr Flow, Superwhisper, your phone's mic) | Your last correction kept, misheard words read and shown |
+| **Send five things at once** (freelancers, founders, operators) | Five answers, in your order, and what is still open |
+| **Code with agents** (Claude Code, Codex, Cursor) | "Done" with proof, or "not checked" |
+| **Lose the thread in long text** (written with ADHD and autistic readers in mind) | Short blocks, literal words, numbered steps, one next action |
+
+Skip it if you only ask one-line questions, or if you like a chatty assistant.
+
+## ✦ What's inside
+
+| File | What is in it |
+|:---|:---|
+| [`SKILL.md`](skills/clearmind/SKILL.md) | The whole skill, about 9,900 characters |
+| [`references/examples.md`](skills/clearmind/references/examples.md) | Weak replies next to strong ones |
+| [`references/thinking-tools.md`](skills/clearmind/references/thinking-tools.md) | Which method for which problem |
+| [`references/sources.md`](skills/clearmind/references/sources.md) | How to check a fact before citing it |
+| [`references/ai-patterns.md`](skills/clearmind/references/ai-patterns.md) | Phrases that make text read as machine-written |
+| [`references/relais-handoff.md`](skills/clearmind/references/relais-handoff.md) | How to hand a long chat over to a new one |
+
+The `references/` files are opened only when needed. `SKILL.md` has four parts:
+
+| Part | What the agent does |
+|---|---|
+| **1. Read** | Reads to the last line and every attachment. Lists every request. The last self-correction wins. Says what is missing instead of guessing. |
+| **2. Think** | Finds the real need, tests the idea (first facts, extreme case, how it fails, base rates), gives a verdict and a better option. Never agrees or disagrees by reflex. |
+| **3. Reach the goal, prove it** | Writes down what "done" means, checks before claiming, never invents a source or a figure, never deletes, asks before paying, sending or publishing. |
+| **4. Reply** | Shortest complete answer. Verdict first. A ticked checklist when there are several requests. |
+
+**Before you install.** It is plain Markdown: the skill contains no script, no hook and no network call. You can [read all of it](skills/clearmind/SKILL.md) in a few minutes, and remove it by deleting one folder.
 
 ## ✦ Numbers
 
