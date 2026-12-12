@@ -8,7 +8,7 @@ Pourquoi : sur le premier banc, le juge IA notait « court » sans seuil, en con
 4. Plusieurs passes : un cas reussit s'il reussit dans la majorite des passes (mediane). Le score affiche toujours le nombre de passes.
 5. Lots : coeur (cas50), ecom et IA (cas_ecom), paves dictes (pave, pave2), lots caches (cas_caches3, cas_caches4). Un resultat sur un lot vu n'est jamais presente comme « cache ».
 6. Aucun critere n'est modifie apres avoir vu un resultat. Une erreur de critere (ex. 10,23 au lieu de 10,53) est corrigee et declaree.
-7. Modele de test : Claude Sonnet 5.5, effort bas, sessions isolees sans regles utilisateur.
+7. Modele des resultats publies (fichiers opus-*.json) : Claude Opus 5.5, effort eleve, sessions isolees sans regles utilisateur.
 8. Limites connues : un seul modele juge et teste (biais possible), cas ecrits par l'auteur, juge non humain.
 
 ## Ajout (12/12, declare APRES la passe 1, donc a presenter comme tel)
