@@ -2,7 +2,7 @@
   <img src="assets/clearmind-waveform.png" width="360" alt="ClearMind">
 </p>
 
-<p align="center">A skill for voice dictation. Speak naturally and get a shorter, structured answer that keeps your requests, corrections and next steps.</p>
+<p align="center">A model-independent skill for voice dictation. Speak naturally and get a shorter, structured answer that keeps your requests, corrections and next steps.</p>
 
 <p align="center">
   <a href="https://github.com/horizonchapter/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/horizonchapter/clearmind?style=flat-square&labelColor=151515&color=A67C38&label=release" alt="Release"></a>
@@ -133,7 +133,7 @@ The public [test prompts](bench/cases), [model answers and scores](bench/results
 
 ## ✦ Install
 
-### Agent Skills · Claude Code, Codex, Cursor and other supported agents
+### Any app that supports Agent Skills
 
 ```bash
 npx skills add horizonchapter/clearmind
@@ -160,7 +160,7 @@ mkdir -p ~/.claude/skills
 cp -r clearmind/skills/clearmind ~/.claude/skills/
 ```
 
-The numbers above come from Claude. Other agents read the same `SKILL.md`, but I have not benchmarked them.
+The same [Agent Skills](https://agentskills.io/specification) file works with compatible apps, regardless of which model you select. In any other chat app, copy [SKILL.md](skills/clearmind/SKILL.md) into your instructions or paste it into the chat. The published benchmarks were run on Claude Sonnet 5.5.
 
 ## ✦ Use it
 
@@ -170,7 +170,7 @@ Talk as usual. To load it at the start of every session, add one line to your `C
 Use ClearMind at session start and after compaction. Respect the latest ClearMind mode I set.
 ```
 
-Say **ClearMind off** for your agent’s normal reply style and **ClearMind on** to bring it back. In Claude Code, type `/clearmind off` or `/clearmind on`. See the [command reference](#-command-reference).
+Once loaded, say **ClearMind off** for your agent’s normal reply style and **ClearMind on** to bring it back. Use the [slash shortcuts](#-command-reference) in apps that expose them.
 
 ## ✦ How it works
 
@@ -207,13 +207,13 @@ The best contribution is a message it got wrong. [Open an issue](https://github.
 
 ## ✦ Command reference
 
-| What you want | Claude Code | Other apps |
+| What you want | Any chat with the skill loaded | Native slash shortcuts |
 |---|---|---|
-| Turn ClearMind on | `/clearmind on` | Say **ClearMind on** |
-| Return to normal replies | `/clearmind off` | Say **ClearMind off** |
-| Check the current mode | `/clearmind status` | Ask **ClearMind status** |
+| Turn ClearMind on | Say **ClearMind on** | `/clearmind on` |
+| Return to normal replies | Say **ClearMind off** | `/clearmind off` |
+| Check the current mode | Ask **ClearMind status** | `/clearmind status` |
 
-In Claude Code, the direct command uses the `clearmind` skill name. If another command already uses that name, install ClearMind as a standalone skill using [Agent Skills or the manual steps](#-install) and check which skill is active in your project.
+The app decides which slash shortcuts are available. The direct shortcuts above were verified in Claude Code. If your app intercepts or does not register them, use the plain-text commands in the table.
 
 Modes apply to the current conversation. If the app summarizes a long chat, the mode carries through when the summary preserves it.
 

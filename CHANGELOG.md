@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- Make mode commands work as plain chat instructions across models and document the app-specific slash shortcuts.
+
 ## 1.0.1
 - Add direct /clearmind on, off and status commands for Claude Code.
 - Show a voice-dictation comparison in a table and report measured output tokens.

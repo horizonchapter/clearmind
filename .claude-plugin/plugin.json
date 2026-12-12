@@ -1,6 +1,6 @@
 {
   "name": "clearmind",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies.",
   "author": {
     "name": "Horizon Chapter",
