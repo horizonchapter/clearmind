@@ -1,21 +1,18 @@
 <p align="center">
-  <img src="assets/banner.png" width="100%" alt="ClearMind: say it messy, miss nothing">
+  <img src="assets/clearmind-waveform.png" width="360" alt="ClearMind">
 </p>
 
-<h1 align="center">ClearMind</h1>
-
-<p align="center"><strong>You talk in a mess. Built so your AI agent answers every part of it.</strong><br>
-One skill file for long, messy, voice-dictated messages.</p>
+<p align="center">A skill for voice dictation. Speak naturally and get a shorter, structured answer that keeps your requests, corrections and next steps.</p>
 
 <p align="center">
-  <a href="https://github.com/horizonchapter/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/horizonchapter/clearmind?style=flat-square&labelColor=060A14&color=2F5BFF&label=release" alt="Release"></a>
-  <a href="bench/"><img src="https://img.shields.io/badge/tested-76%20cases-2F5BFF?style=flat-square&labelColor=060A14" alt="Tested on 76 cases"></a>
-  <img src="https://img.shields.io/badge/runs%20code-none-2F5BFF?style=flat-square&labelColor=060A14" alt="The skill runs no code">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8E9AB2?style=flat-square&labelColor=060A14" alt="MIT license"></a>
+  <a href="https://github.com/horizonchapter/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/horizonchapter/clearmind?style=flat-square&labelColor=151515&color=A67C38&label=release" alt="Release"></a>
+  <a href="bench/"><img src="https://img.shields.io/badge/tested-76%20cases-A67C38?style=flat-square&labelColor=151515" alt="Tested on 76 cases"></a>
+  <img src="https://img.shields.io/badge/runs%20code-none-A67C38?style=flat-square&labelColor=151515" alt="The skill runs no code">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-666666?style=flat-square&labelColor=151515" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="#-install">Install</a> · <a href="#-see-the-difference">See the difference</a> · <a href="#-who-it-is-for">Who it is for</a> · <a href="#-whats-inside">What's inside</a> · <a href="#-numbers">Numbers</a> · <a href="#-faq">FAQ</a>
+  <a href="#-install">Install</a> · <a href="#-see-the-difference">See the difference</a> · <a href="#-who-it-is-for">Who it is for</a> · <a href="#-whats-inside">What's inside</a> · <a href="#-test-results">Tests</a> · <a href="#-command-reference">Commands</a> · <a href="#-faq">FAQ</a>
 </p>
 
 ```bash
@@ -26,11 +23,12 @@ npx skills add horizonchapter/clearmind
 
 | Same model (Claude Sonnet 5.5) | Without | With ClearMind | Difference |
 |:---|:---:|:---:|:---:|
-| Test cases passed, out of 76 | 25 | **52** | **2x more** |
-| Average words per answer | 205 | **116** | **43% shorter** |
+| Passed on content and length, out of 76 | 25 | **52** | **+27 cases** |
+| Average words per answer | 206 | **117** | **43% fewer words** |
+| Average output tokens | 622 | **461** | **26% fewer output tokens** |
 | Right answers on dictated messages, out of 36 | 21 | **30** | **+9** |
 
-<sub>Measured on a pre-release build. The 76-case run without the skill is 1 pass, the others are 3. <a href="#-numbers">Method and limits</a>.</sub>
+<sub>Measured on a pre-release build. The baseline ran once on the 76 cases. With ClearMind, a case passed if it met the criteria in at least two of three runs. <a href="#-test-results">Test setup and results</a>.</sub>
 
 </div>
 
@@ -85,7 +83,7 @@ Objectives
 | **Dictate** your messages (Wispr Flow, Superwhisper, your phone's mic) | Your last correction kept, misheard words read and shown |
 | **Send five things at once** (freelancers, founders, operators) | Five answers, in your order, and what is still open |
 | **Code with agents** (Claude Code, Codex, Cursor) | "Done" with proof, or "not checked" |
-| **Lose the thread in long text** (written with ADHD and autistic readers in mind) | Short blocks, literal words, numbered steps, one next action |
+| **Lose the thread in long replies** (hard to find the point in a wall of text) | Short blocks, literal words, numbered steps, one next action |
 
 Skip it if you only ask one-line questions, or if you like a chatty assistant.
 
@@ -93,39 +91,36 @@ Skip it if you only ask one-line questions, or if you like a chatty assistant.
 
 | File | What is in it |
 |:---|:---|
-| [`SKILL.md`](skills/clearmind/SKILL.md) | The whole skill, about 9,900 characters |
-| [`references/examples.md`](skills/clearmind/references/examples.md) | Weak replies next to strong ones |
-| [`references/thinking-tools.md`](skills/clearmind/references/thinking-tools.md) | Which method for which problem |
-| [`references/sources.md`](skills/clearmind/references/sources.md) | How to check a fact before citing it |
-| [`references/ai-patterns.md`](skills/clearmind/references/ai-patterns.md) | Phrases that make text read as machine-written |
-| [`references/relais-handoff.md`](skills/clearmind/references/relais-handoff.md) | How to hand a long chat over to a new one |
+| [`SKILL.md`](skills/clearmind/SKILL.md) | The instructions your agent follows from reading your message to checking its answer. |
+| [`references/examples.md`](skills/clearmind/references/examples.md) | Side-by-side replies for missed requests, mid-sentence corrections and unsupported claims. |
+| [`references/thinking-tools.md`](skills/clearmind/references/thinking-tools.md) | Richard Feynman for explaining from basics, Albert Einstein for testing an extreme case, Charlie Munger for asking how a plan could fail, Daniel Kahneman for checking base rates, and Carl Sagan for testing claims. |
+| [`references/sources.md`](skills/clearmind/references/sources.md) | How to find the original source, check its date and show uncertainty when a claim cannot be verified. |
+| [`references/ai-patterns.md`](skills/clearmind/references/ai-patterns.md) | Examples of stock phrases and repetitive patterns, with edits that put useful details first. |
+| [`references/relais-handoff.md`](skills/clearmind/references/relais-handoff.md) | How to carry decisions, evidence and unfinished work into a new conversation. |
 
-The `references/` files are opened only when needed. `SKILL.md` has four parts:
+Your agent opens the reference files only when it needs them.
 
-| Part | What the agent does |
-|---|---|
-| **1. Read** | Reads to the last line and every attachment. Lists every request. The last self-correction wins. Says what is missing instead of guessing. |
-| **2. Think** | Finds the real need, tests the idea (first facts, extreme case, how it fails, base rates), gives a verdict and a better option. Never agrees or disagrees by reflex. |
-| **3. Reach the goal, prove it** | Writes down what "done" means, checks before claiming, never invents a source or a figure, never deletes, asks before paying, sending or publishing. |
-| **4. Reply** | Shortest complete answer. Verdict first. A ticked checklist when there are several requests. |
+**Before you install.** [Read the instructions](skills/clearmind/SKILL.md) your agent will follow. The package contains text instructions and examples. Installing it adds no script, background process or connection to an external service.
 
-**Before you install.** It is plain Markdown: the skill contains no script, no hook and no network call. You can [read all of it](skills/clearmind/SKILL.md) in a few minutes, and remove it by deleting one folder.
-
-## ✦ Numbers
+## ✦ Test results
 
 Same model on both sides (Claude Sonnet 5.5, low effort), isolated sessions, a separate judge that only scores content, length counted by a script.
 
 | 76 test cases | No skill | ClearMind |
 |---|---|---|
 | Cases passed (content and length) | 25 / 76 | **52 / 76** |
-| Answers with every criterion met | 54 / 76 (71 %) | **185 / 228 (81 %)** |
-| Average words per answer | 205 | **116** |
+| Answers meeting every content criterion | 54 / 76 (71 %) | **185 / 228 (81 %)** |
+| Average words per answer | 206 | **117** |
+| Average output tokens | 622 | **461** |
 
-| 12 dictated sentences | No skill | ClearMind |
+| 12 dictated messages · three runs per message | No skill | ClearMind |
 |---|---|---|
 | Answers with correct content | 21 / 36 | **30 / 36** |
+| Average output tokens | 586 | **521** |
 
-On 4 long messages dictated for real by a heavy voice user: 7 / 12 with ClearMind, 0 / 12 without (not published, they are private).
+On four long, real voice messages across three runs, ClearMind passed 7 of 12 attempts. The baseline passed 0 of 12. The original messages are private.
+
+The token counts cover the model’s output. ClearMind’s own instructions use input tokens, so the benchmark does not establish a total token or billing saving.
 
 Read these with care:
 
@@ -134,26 +129,30 @@ Read these with care:
 - Some rules were tuned on part of these cases. One model, one judge, cases written by me, in French.
 - It still misses things: about one answer in five fails a content criterion.
 
-Cases, raw answers and the runner are in [bench/](bench/).
+The public [test prompts](bench/cases), [model answers and scores](bench/results), and [script used to run the tests](bench/bench2.py) are available to inspect.
 
 ## ✦ Install
 
-**Any agent that supports skills** (Claude Code, Codex, Cursor and others):
+### Agent Skills · Claude Code, Codex, Cursor and other supported agents
 
 ```bash
 npx skills add horizonchapter/clearmind
 ```
 
-**Claude Code, as a plugin:**
+### Claude Code · Plugin
+
+![Claude Code plugin](https://img.shields.io/badge/Install-Claude_Code_plugin-A67C38?style=flat-square&labelColor=151515)
 
 ```
 /plugin marketplace add horizonchapter/clearmind
 /plugin install clearmind@clearmind
 ```
 
-**Claude.ai or the Claude app:** download `clearmind.zip` from the [latest release](https://github.com/horizonchapter/clearmind/releases/latest) and upload it in your skills settings.
+### Claude.ai · Web and desktop
 
-**By hand:**
+Download `clearmind.zip` from the [latest release](https://github.com/horizonchapter/clearmind/releases/latest) and upload it in your skills settings.
+
+### Claude Code · Manual install
 
 ```bash
 git clone https://github.com/horizonchapter/clearmind
@@ -168,30 +167,35 @@ The numbers above come from Claude. Other agents read the same `SKILL.md`, but I
 Talk as usual. To load it at the start of every session, add one line to your `CLAUDE.md` or `AGENTS.md`:
 
 ```
-Use the clearmind skill at session start and after compaction.
+Use ClearMind at session start and after compaction. Respect the latest ClearMind mode I set.
 ```
 
-Say "normal mode" to drop the layout.
+Say **ClearMind off** for your agent’s normal reply style and **ClearMind on** to bring it back. In Claude Code, type `/clearmind off` or `/clearmind on`. See the [command reference](#-command-reference).
 
 ## ✦ How it works
 
-One file, about 9,900 characters, four sections: **Read**, **Think**, **Reach the goal and prove it**, **Reply**.
+```mermaid
+flowchart TD
+    A["Read · catch every request and correction"] --> B["Think · test the idea and find what matters"]
+    B --> C["Do and verify · check the result against the request"]
+    C --> D["Reply · verdict, evidence and what is still open"]
+    classDef step fill:#151515,color:#FAFAFA,stroke:#B88C48,stroke-width:2px
+    class A,B,C,D step
+```
 
-The thinking part borrows from people who were good at it (Rogers, Feynman, Einstein, Munger, Kahneman, Disney). The agent applies them quietly and only tells you what changes your next move. `references/` holds extra material, opened only when needed.
-
-Why so much care about misheard words: in dictation the errors are homophones, names and numbers, and AI "cleanup" tends to break exactly those ([study](https://arxiv.org/abs/2608.03970), [study](https://arxiv.org/abs/2610.30385)).
+The [thinking reference](skills/clearmind/references/thinking-tools.md) maps each method to a decision. It also covers Carl Rogers for clarifying intent and the Disney strategy for developing ideas.
 
 ## ✦ FAQ
 
 **I don't use voice. Is it still useful?** Yes, for any message with several requests.
 
-**Will my answers get shorter?** On average, 116 words against 205. It never cuts a requested item, a proof or a warning, so a long message still gets a full answer.
+**Will my answers get shorter?** On average, 117 words against 206. It never cuts a requested item, a proof or a warning, so a long message still gets a full answer.
 
 **Will it just agree with me?** It is written not to. Verdict first, and it holds its position until you bring a new fact.
 
 **Other languages?** It answers in yours, labels included.
 
-**Does it cost tokens?** Yes, a little: the file is loaded once per session.
+**Does it save tokens?** In the 76-case benchmark, answers averaged 461 output tokens with ClearMind and 622 without. Loading the skill adds input tokens, and the total varies by conversation.
 
 ## ✦ Contributing
 
@@ -200,6 +204,18 @@ The best contribution is a message it got wrong. [Open an issue](https://github.
 ## ✦ More from Horizon Chapter
 
 [memoire-relais](https://github.com/horizonchapter/memoire-relais) · [filtre-ia](https://github.com/horizonchapter/filtre-ia) · [decision-business](https://github.com/horizonchapter/decision-business) · [all projects](https://github.com/horizonchapter)
+
+## ✦ Command reference
+
+| What you want | Claude Code | Other apps |
+|---|---|---|
+| Turn ClearMind on | `/clearmind on` | Say **ClearMind on** |
+| Return to normal replies | `/clearmind off` | Say **ClearMind off** |
+| Check the current mode | `/clearmind status` | Ask **ClearMind status** |
+
+In Claude Code, the direct command uses the `clearmind` skill name. If another command already uses that name, install ClearMind as a standalone skill using [Agent Skills or the manual steps](#-install) and check which skill is active in your project.
+
+Modes apply to the current conversation. If the app summarizes a long chat, the mode carries through when the summary preserves it.
 
 ## ✦ Star history
 

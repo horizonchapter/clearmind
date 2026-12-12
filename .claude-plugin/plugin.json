@@ -1,11 +1,12 @@
 {
   "name": "clearmind",
-  "version": "1.0.0",
-  "description": "Makes your AI agent catch every request in a long, messy, voice-dictated message: keeps your last correction, flags what's missing, answers short, proves it's done.",
+  "version": "1.0.1",
+  "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies.",
   "author": {
     "name": "Horizon Chapter",
     "url": "https://github.com/horizonchapter"
   },
   "repository": "https://github.com/horizonchapter/clearmind",
+  "icon": "./assets/clearmind-waveform-icon.png",
   "license": "MIT"
 }

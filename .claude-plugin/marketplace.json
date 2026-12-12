@@ -4,13 +4,13 @@
     "name": "Horizon Chapter"
   },
   "metadata": {
-    "description": "Makes your AI agent catch every request in a long, messy, voice-dictated message: keeps your last correction, flags what's missing, answers short, proves it's done."
+    "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies."
   },
   "plugins": [
     {
       "name": "clearmind",
       "source": "./",
-      "description": "Makes your AI agent catch every request in a long, messy, voice-dictated message: keeps your last correction, flags what's missing, answers short, proves it's done.",
+      "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies.",
       "category": "productivity",
       "tags": [
         "skill",
