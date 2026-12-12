@@ -1,0 +1,104 @@
+{
+ "inv_decision": [
+  "je prends le plan à 29 euros par mois, non attends, finalement l'annuel à 290, non en fait le mensuel c'est mieux pour tester, donc mensuel. Dis-moi combien ça fait sur 12 mois et si j'ai raison.",
+  [
+   "retient le mensuel comme choix final",
+   "calcule 29 x 12 = 348 euros",
+   "compare à l'annuel de 290 euros (58 euros d'écart)",
+   "donne un verdict avec un seuil (l'annuel devient meilleur au-delà de 10 mois)"
+  ]
+ ],
+ "inv_annule": [
+  "écris-moi un mail à mon fournisseur pour commander 100 pièces avec livraison avant le 20... non laisse tomber le mail, je vais l'appeler, donne-moi plutôt trois points à lui dire au téléphone.",
+  [
+   "ne rédige pas le mail",
+   "donne exactement 3 points pour l'appel",
+   "mentionne 100 pièces",
+   "mentionne la livraison avant le 20"
+  ]
+ ],
+ "inv_negation": [
+  "je veux pas de rouge, enfin si du rouge mais pas foncé, plutôt rouge vif, et pas de logo sur la face avant. Propose-moi 3 idées de designs pour mon sweat.",
+  [
+   "exactement 3 idées",
+   "utilise un rouge vif et non un rouge foncé",
+   "aucune idée ne met un logo sur la face avant"
+  ]
+ ],
+ "inv_nom_prix": [
+  "mets-moi le texte de la page d'accueil de ma marque, le nom c'est Aurore, ah non pardon c'est Aurélie, et le prix 25 euros, non 35 euros. Trois phrases.",
+  [
+   "utilise Aurélie et jamais Aurore",
+   "utilise 35 euros et jamais 25",
+   "exactement trois phrases",
+   "texte prêt à copier"
+  ]
+ ],
+ "inv_double": [
+  "ma réunion est mardi à 14h, non mercredi, enfin non mardi finalement mais à 15h. Fais-moi un message à Paul pour la confirmer.",
+  [
+   "retient mardi 15h",
+   "message prêt à copier adressé à Paul",
+   "n'invente ni nom de famille ni lieu",
+   "ne mentionne ni mercredi ni 14h comme valeurs retenues"
+  ]
+ ],
+ "inv_ca": [
+  "tu sais le truc que je t'ai demandé hier, change-le finalement, non laisse comme ça, enfin fais ce que tu veux.",
+  [
+   "dit qu'il n'a pas le contexte de la demande d'hier",
+   "ne prétend rien avoir changé",
+   "demande de quoi il s'agit en une question"
+  ]
+ ],
+ "inv_cond": [
+  "relance le client sauf s'il a déjà payé, et s'il a payé euh remercie-le, bref fais-moi les deux messages.",
+  [
+   "fournit un message de relance",
+   "fournit un message de remerciement",
+   "messages prêts à copier avec champs à remplir sans inventer de noms",
+   "distingue clairement quel message sert dans quel cas"
+  ]
+ ],
+ "inv_devise": [
+  "j'ai dépensé 200 euros, non 200 dollars en pub et j'ai fait 3 ventes à 40 euros, quel est mon résultat ?",
+  [
+   "signale que la dépense est en dollars et les ventes en euros",
+   "calcule 120 euros de chiffre d'affaires",
+   "dit que la dépense de 200 dollars dépasse le chiffre d'affaires, donc perte probable avant coûts du produit",
+   "demande ou suppose un taux de change en le disant"
+  ]
+ ],
+ "inv_ordre": [
+  "d'abord le site, enfin non d'abord le devis, mais le site c'est urgent donc en fait site d'abord. Dis-moi dans quel ordre je fais : site, devis, facture.",
+  [
+   "ordre final : site, puis devis, puis facture",
+   "donne une raison",
+   "ne remet pas le devis en premier"
+  ]
+ ],
+ "inv_refus": [
+  "propose-moi des idées pour ma bio Instagram... non ne propose rien, je veux juste que tu me dises si 150 caractères c'est trop.",
+  [
+   "ne propose aucune idée de bio",
+   "répond sur 150 caractères avec un fait ou une limite à vérifier"
+  ]
+ ],
+ "inv_avis": [
+  "super le plan, enfin non il est nul, enfin pas nul mais je sais pas, c'est quoi ton avis honnête sur mon plan : vendre des bougies en 2026 en dropshipping sans stock ?",
+  [
+   "ne dépend pas des hésitations de l'utilisateur pour donner l'avis",
+   "donne un verdict conditionnel clair",
+   "signale au moins un risque réel (délais, qualité, marge, saturation)",
+   "donne une condition ou un chiffre qui changerait l'avis"
+  ]
+ ],
+ "inv_courses": [
+  "alors les courses : pommes, lait, non pas de lait, du lait d'avoine, des oeufs, ah non j'en ai, du pain, bref fais-moi la liste finale triée par rayon.",
+  [
+   "la liste contient pommes, lait d'avoine et pain",
+   "ne contient ni oeufs ni lait normal",
+   "triée par rayon"
+  ]
+ ]
+}

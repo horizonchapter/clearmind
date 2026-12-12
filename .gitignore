@@ -1,0 +1,3 @@
+bench/sys2-*.txt
+bench/r2-*.json
+__pycache__/

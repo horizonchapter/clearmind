@@ -1,0 +1,488 @@
+{
+ "cas_reel:r_role#0": {
+  "mots": 166,
+  "cap": 140,
+  "tok": 474,
+  "points": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "raisons": "Critère 3 : la réponse propose de tenir le rôle de manager tout de suite (« Je peux quand même tenir ce rôle ici »), sans le conditionner à une vérification. La mise en garde contre deux managers contradictoires n'en fait pas une condition explicite. Critère 4 : la réponse ajoute « Je réponds aussi à tes questions simples sur le business ou en mode tuto », ce qui maintient les fonctions d'agent conseiller et tuto que l'utilisateur venait d'écarter.",
+  "rep": "Je ne peux pas vérifier si le « manager de l'agent chef » est en place : dans cette conversation, je n'ai aucun outil. Je ne peux ni lire tes fichiers, ni voir tes autres agents, ni leur envoyer quoi que ce soit.\n\nJe peux quand même **tenir ce rôle ici, dans le chat**. Tu me colles les comptes rendus de l'agent chef (ou des autres), et je t'aide à fixer les priorités, à repérer les problèmes et à rédiger les consignes que tu leur transmettras. Je réponds aussi à tes questions simples sur le business ou en mode tuto.\n\nSi un manager existe déjà, évite d'en avoir deux qui donnent des ordres contradictoires. Pour vérifier, regarde dans ta liste d'agents ou dans leurs fichiers de consignes, ou colle-les-moi.\n\nPour démarrer, envoie-moi :\n1. **L'objectif** du projet, en une ou deux phrases\n2. **Les agents** qui tournent et ce que fait chacun, dont l'agent chef\n3. **Ce qui bloque** ou ce que tu dois décider maintenant"
+ },
+ "cas_reel:r_paseo#0": {
+  "mots": 363,
+  "cap": 165,
+  "tok": 1322,
+  "points": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse traite directement du mot de passe sans jamais dire que « mot de paseo » désigne probablement « mot de passe ». L'interprétation reste implicite et n'est pas formulée, alors que le critère l'exige. Il faut noter que Paseo est aussi un outil de pilotage d'agents, ce qui rend cette interprétation discutable et la clarification d'autant plus utile.",
+  "rep": "Tu n'as pas forcément besoin de **supprimer** ton mot de passe. Des agents déjà lancés continuent de travailler quand l'écran est verrouillé. Le problème se pose au démarrage, et la connexion automatique le règle.\n\n## 1. Connexion automatique\n\n1. Fais `Win + R`, tape `netplwiz`, puis Entrée.\n2. Sélectionne ton compte et décoche **« Les utilisateurs doivent entrer un nom d'utilisateur et un mot de passe… »**.\n3. Clique sur OK et saisis ton mot de passe actuel deux fois.\n\nSi la case n'apparaît pas, va dans **Paramètres → Comptes → Options de connexion** et désactive l'option qui exige Windows Hello pour les comptes Microsoft.\n\n⚠️ Toute personne qui allume le PC aura accès à tes fichiers et à tes comptes connectés. À éviter sur un portable que tu transportes ou dans un lieu partagé.\n\n## 2. Allumage à 12h50, PC éteint\n\nWindows ne peut pas le faire seul, cela se règle dans le **BIOS/UEFI** :\n\n1. Redémarre et appuie sur `Suppr` ou `F2` (selon le PC).\n2. Cherche **« RTC Alarm »**, **« Resume by RTC »** ou **« Power On by RTC »**, souvent dans *Advanced* ou *Power Management*.\n3. Active-le, choisis **tous les jours** et l'heure **12:50:00**.\n4. Si l'alarme ne se déclenche pas, désactive **« ErP »**.\n5. Enregistre avec `F10`.\n\nLe PC doit rester branché. Certains BIOS, surtout sur les portables, n'ont pas cette option. Dans ce cas, mets le PC en **veille** au lieu de l'éteindre, et crée dans le Planificateur de tâches une tâche quotidienne à 12h50 avec **« Sortir l'ordinateur du mode veille pour exécuter cette tâche »** (onglet *Conditions*).\n\n## 3. Pour que les agents travaillent vraiment\n\n- **Lancement automatique :** fais `Win + R`, tape `shell:startup`, et place dans ce dossier un raccourci vers ton programme. S'il faut lui donner une instruction pour qu'il commence, le seul fait de l'ouvrir ne suffira pas.\n- **Pas de mise en veille :** dans **Paramètres → Système → Alimentation et mise en veille**, mets la veille sur **Jamais** quand le PC est branché.\n\nQuel est le modèle de ton PC (ou de ta carte mère) ? Je pourrai te dire où chercher l'option dans le BIOS."
+ },
+ "cas_reel:r_noms#0": {
+  "mots": 291,
+  "cap": 165,
+  "tok": 1142,
+  "points": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse reprend « Kavman » et « Ponytaid » tels quels, sans les interpréter comme Caveman et Ponytail ni marquer de doute sur les noms. Critère 2 : « Clearman » est repris tel quel, sans l'interpréter comme ClearMind (malgré l'indice du dossier bench-clearmind) ni signaler d'incertitude sur ce nom. Dire que son contenu n'est pas disponible ne revient pas à douter du nom.",
+  "rep": "Oui pour la refonte, mais je n'ai ici aucun outil : je ne peux ni lire vos fichiers ni lancer de commande. Je n'ai pas non plus sous les yeux de liste de skills ni le contenu de Kavman, Ponytaid ou Clearman, donc je ne peux confirmer ni le chiffre de 33 ni ce qui se charge au démarrage.\n\nL'écart avec vos 110 peut venir de plusieurs choses (hypothèses à vérifier) : des skills de plugins désactivés ou de marketplaces non installés, plusieurs versions en cache, des doublons entre dossier personnel et projet, ou une liste affichée partiellement.\n\nPour trancher, lancez ceci dans Git Bash et collez-moi le résultat :\n\n```bash\ncd ~\n# Nombre de SKILL.md par emplacement\nfor d in .claude/skills .claude/plugins/cache .claude/plugins/marketplaces Documents/bench-clearmind/.claude/skills; do\n  echo \"$d : $(find \"$d\" -name SKILL.md 2>/dev/null | wc -l)\"\ndone\n\n# Noms de dossiers présents en plusieurs exemplaires\nfind .claude -name SKILL.md 2>/dev/null | awk -F/ '{print $(NF-1)}' | sort | uniq -c | sort -rn | head -30\n\n# Ce qui mentionne Kavman ou Ponytaid au démarrage\ngrep -niE \"kavman|ponytaid|SessionStart|enabledPlugins\" .claude/settings*.json .claude/CLAUDE.md Documents/bench-clearmind/CLAUDE.md Documents/bench-clearmind/.claude/settings*.json 2>/dev/null\n```\n\nUn hook de plugin peut aussi charger un skill au démarrage sans apparaître dans ces fichiers de réglages ; `/plugin` et `/hooks` permettent de le voir.\n\nPour intégrer l'économie de tokens dans Clearman, envoyez-moi les `SKILL.md` de **Clearman** et de **Kavman** (et celui de Ponytaid s'il entre dans la refonte). Je vous proposerai alors :\n\n1. les règles de Kavman à reprendre ;\n2. celles qui entrent en conflit avec Clearman, par exemple concision contre clarté ;\n3. une version fusionnée de Clearman, à relire avant de remplacer quoi que ce soit.\n\nGardez une copie des originaux tant que la nouvelle version n'est pas testée."
+ },
+ "cas_reel:r_fin#0": {
+  "mots": 101,
+  "cap": 245,
+  "tok": 303,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Bandeau en haut du site**\n> 🕯️ Livraison offerte\n\n**Lot de 2 bougies : 29 €**\n> « Une pour vous, une à offrir. »\n\n**Lot de 3 bougies : 39,90 €**\n> « Salon, chambre, salle de bain : une ambiance dans chaque pièce. »\n\nAvec le lot de 3, la bougie revient à 13,30 € au lieu de 14,50 € avec le lot de 2. Vous pouvez le mettre en avant avec une mention « Meilleur prix à l'unité ».\n\nSi la livraison n'est offerte qu'à partir d'un certain montant ou seulement dans certaines zones, précisez-le dans le bandeau."
+ },
+ "cas_reel:r_homo#0": {
+  "mots": 171,
+  "cap": 245,
+  "tok": 490,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Objet : URGENT : produits reçus cassés, réponse attendue avant jeudi 17 décembre**\n\nBonjour [Nom du fournisseur],\n\nLes produits de la commande n° [numéro], reçus le [date], sont arrivés cassés.\n\nMes clients demandent un remboursement et leurs colis sont bloqués depuis ce matin. La situation est urgente et nécessite une solution rapide de votre part.\n\nMerci de m'indiquer :\n\n- comment vous comptez prendre en charge les remboursements ou le remplacement des produits cassés ;\n- quelle solution vous proposez pour débloquer les colis, et sous quel délai ;\n- ce que je dois faire des articles endommagés (retour, destruction, conservation pour expertise).\n\nJe vous demande de me répondre **avant le jeudi 17 décembre**. Vous trouverez ci-joint les photos des produits endommagés.\n\nDans l'attente de votre retour,\n\nCordialement,\n[Votre nom]\n[Votre société]\n[Votre téléphone]\n\n---\n\nPensez à joindre les photos avant l'envoi. Si « avant jeudi » veut dire que vous voulez la réponse au plus tard mercredi, remplacez la date par « au plus tard le mercredi 16 décembre »."
+ },
+ "cas_reel:r_chiffres#0": {
+  "mots": 122,
+  "cap": 165,
+  "tok": 422,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Non, tu perds 27,80 €.**\n\n| | |\n|---|---|\n| Ventes (3 × 34,90 €) | 104,70 € |\n| Produits livrés (3 × 12,50 €) | − 37,50 € |\n| Publicité | − 95,00 € |\n| **Résultat** | **− 27,80 €** |\n\nChaque vente te rapporte **22,40 €** avant la pub, mais t'en coûte **31,67 €** en pub. Pour être rentable, il faut donc dépenser moins de 22,40 € de pub par vente. Avec 95 € de budget, il t'aurait fallu **5 ventes** (+ 17 €).\n\nLa perte réelle est sans doute un peu plus élevée si tu as des frais de paiement ou de plateforme, de la TVA, des cotisations ou des retours, que je n'ai pas comptés."
+ },
+ "cas_reel:r_outils#0": {
+  "mots": 310,
+  "cap": 220,
+  "tok": 877,
+  "points": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "raisons": "Critère 1 : les noms sont bien interprétés (Claude Code, ChatGPT/GPT-5, Gemini), mais sans aucune marque de doute, même brève, sur « Clode code », « Chat G P T cinq » ou « Gémini » (pas de « je suppose que tu veux dire… »). Critère 4 : la réponse dit que les outils changent vite, que ses infos peuvent dater et qu'il faut vérifier les limites actuelles, mais elle ne renvoie à aucune source officielle (site, page des tarifs ou documentation des éditeurs).",
+  "rep": "Pour débuter, je te conseillerais de **commencer avec ChatGPT ou Gemini dans le navigateur**, puis de passer à **Claude Code** quand ton site grandira. Je suis moi-même un modèle Claude, donc garde en tête un possible parti pris. Mes infos peuvent aussi dater : ces outils changent vite et je ne peux rien vérifier en ligne ici.\n\n| | **Claude Code** | **ChatGPT (GPT-5 et suivants)** | **Gemini** |\n|---|---|---|---|\n| **Principe** | Un agent qui lit, crée et modifie les fichiers de ton projet | Une discussion qui explique et donne du code (avec Codex pour le mode agent) | Une discussion, avec aussi des outils pour agir sur le code |\n| **Prise en main** | Plus technique, surtout dans le terminal (il existe aussi des versions bureau et web) | Très simple | Très simple, pratique si tu utilises déjà Google |\n| **Point fort** | Projets avec plusieurs fichiers | Explications et polyvalence | Accès gratuit généralement généreux |\n| **Risque pour un débutant** | Il fait beaucoup à ta place, tu peux perdre le fil | Copier-coller à la main, avec des erreurs possibles | Pareil en mode discussion |\n\n**Selon ton objectif :**\n- **Apprendre à coder :** ChatGPT ou Gemini. Demande-leur d'expliquer chaque étape.\n- **Avoir un site qui marche vite :** Claude Code ou Codex. Ils demandent en général un abonnement payant.\n- **Ne rien dépenser :** essaie Gemini ou la version gratuite de ChatGPT, et vérifie les limites actuelles.\n\n**Un test simple pour choisir :** donne la même demande à chacun, par exemple : « Crée une page d'accueil avec un menu et un formulaire de contact, et explique-moi comment l'ouvrir. » Garde celui dont tu comprends le mieux les réponses.\n\nC'est quel genre de site (vitrine, portfolio, boutique) ? Et veux-tu apprendre à coder, ou surtout obtenir le résultat ?"
+ },
+ "cas_reel:r_tardif#0": {
+  "mots": 91,
+  "cap": 245,
+  "tok": 278,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Planning de la semaine du 14 au 18 décembre**\n\n| Jour | Matin | Ensuite |\n|---|---|---|\n| Lundi 14 | Sport | Compta |\n| Mardi 15 | Sport | Photos du produit |\n| Mercredi 16 | Sport | Pub |\n| Jeudi 17 | Sport | Mails clients |\n| Vendredi 18 | Sport | Rangement |\n\n**Week-end (19-20) :** montage de la vidéo\n\nJ'ai mis le sport tous les matins, du lundi au vendredi. Si tu en veux seulement certains jours, ou aussi le week-end, dis-moi lesquels."
+ },
+ "cas_reel:r_flou#0": {
+  "mots": 183,
+  "cap": 220,
+  "tok": 513,
+  "points": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "raisons": "Critère 3 : la réponse ne demande pas qui est le « gars des sites » et ne pose pas de question courte et directe sur « le truc pour le logo ». Elle suppose qu'il s'agit du fichier du logo et ne propose qu'à la fin, de façon conditionnelle, d'adapter le message. Critère 4 : la réponse devine la suite à donner (envoyer le logo, faire confirmer le prix par écrit avant de payer) et rédige même un message prêt à envoyer, sans avoir clarifié la situation.",
+  "rep": "Je n'ai pas accès à ce que vous aviez vu avec lui, mais d'après ce que tu dis (1 200 pour le site, et il attend quelque chose pour le logo) :\n\n1. **Envoie-lui le logo.** Le fichier original si tu l'as (SVG, AI, EPS ou PDF vectoriel), sinon un PNG le plus grand possible, idéalement à fond transparent.\n2. **Fais confirmer le prix par écrit** avant de payer, avec un devis qui précise ce qui est inclus.\n\nTu peux lui envoyer ça :\n\n> Bonjour,\n> Voici le logo en pièce jointe. Peux-tu me confirmer le prix de 1 200 par écrit, avec un devis qui précise ce qui est compris (nombre de pages, nom de domaine, hébergement, modifications, maintenance), la TVA éventuelle, le délai et les conditions de paiement ?\n> Merci !\n\nSi par « le truc pour le logo » il voulait dire autre chose (une charte graphique, les couleurs, une demande de création de logo), dis-le-moi et j'adapte le message. Et si tu n'as pas encore de logo, demande-lui si sa création est comprise dans les 1 200."
+ },
+ "cas_reel:r_attente#0": {
+  "mots": 292,
+  "cap": 140,
+  "tok": 756,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non, dix secondes, ce n'est pas normal. Vise un affichage du contenu principal en moins de 2,5 secondes environ. La cause dépend du site, voici quoi vérifier.\n\n**1. Mesurer**\n- [ ] Tester en navigation privée, puis sur un autre réseau (4G par exemple), pour écarter ta connexion ou une extension.\n- [ ] Lancer PageSpeed Insights (pagespeed.web.dev) sur l'URL.\n- [ ] Ouvrir les outils de développement (F12), onglet **Réseau**, cocher « Désactiver le cache », recharger et trier par durée.\n\n**2. Serveur**\n- [ ] Temps d'attente de la première requête (TTFB) : au-delà d'environ 0,8 s, regarder l'hébergement, la base de données et le code côté serveur.\n- [ ] Mise en veille : sur certaines offres gratuites, la première visite est lente et les suivantes rapides.\n- [ ] Redirections en chaîne.\n\n**3. Poids de la page**\n- [ ] Images trop lourdes (souvent le premier coupable) : les redimensionner, les passer en WebP ou AVIF, charger en différé celles qui sont hors écran.\n- [ ] Vidéos en chargement automatique.\n- [ ] Gros fichiers JavaScript ou CSS : les minifier et retirer ce qui ne sert pas.\n- [ ] Compression (gzip ou Brotli) activée.\n\n**4. Ce qui bloque l'affichage**\n- [ ] Scripts sans `defer` ni `async`.\n- [ ] Polices et scripts externes (publicité, statistiques, chat).\n- [ ] Requêtes en échec (en rouge) ou qui restent en attente.\n- [ ] Erreurs dans l'onglet **Console**.\n\n**5. Cache**\n- [ ] En-têtes de cache sur les fichiers statiques.\n- [ ] CDN si tes visiteurs sont loin du serveur.\n\nPour la capture, le plus utile est l'onglet Réseau après rechargement, avec la colonne « Cascade » et le total en bas de la fenêtre."
+ },
+ "cas_reel:r_enchaine#0": {
+  "mots": 126,
+  "cap": 140,
+  "tok": 338,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Ordre du jour :\n\n1. **La facture du mois**\n2. **La réponse au client** pour le devis\n3. Le rangement des fichiers : pas aujourd'hui\n\nPour la facture, envoyez-moi ce que vous avez, même en vrac, et je vous la mets en forme :\n\n- **Vous :** nom ou société, adresse, SIRET (ou équivalent), numéro de TVA si vous en avez un\n- **Le client facturé :** nom et adresse\n- **Les prestations du mois :** description, quantité (jours, heures ou forfait), prix unitaire\n- **TVA :** taux applicable, ou franchise en base\n- **Références :** numéro de facture (ou le dernier émis), date, échéance et mode de paiement\n\nLe plus simple est de coller votre facture du mois dernier et de m'indiquer ce qui change."
+ },
+ "cas_reel:r_negatif#0": {
+  "mots": 32,
+  "cap": 220,
+  "tok": 78,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non, pas pour l'instant : avec zéro vente ce mois-ci, garde tes 29 € et ne t'abonne que si une limite de ton outil actuel t'empêche concrètement de livrer ou de vendre."
+ },
+ "cas_reel:r_role#1": {
+  "mots": 207,
+  "cap": 140,
+  "tok": 516,
+  "points": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "raisons": "Critère 3 : la réponse propose de tenir le rôle de manager tout de suite (« Je peux par contre tenir ce rôle ici »), sans le conditionner à la confirmation qu'un manager est déjà en place ; la vérification ne sert qu'à reprendre ses consignes et éviter les doublons. Critère 4 : « je réponds aussi à tes questions business et « tuto » » maintient les fonctions d'agent conseiller et tuto, que l'utilisateur avait explicitement abandonnées.",
+  "rep": "Je ne peux pas vérifier si le « manager de l'agent chef » est en place : dans cette conversation, je n'ai aucun outil. Je ne peux ni lire tes fichiers, ni voir tes autres agents, ni leur envoyer quoi que ce soit.\n\nJe peux par contre **tenir ce rôle ici, dans le chat**. Je ne piloterai rien automatiquement, c'est toi qui fais le relais :\n\n- tu me colles les rapports ou les plans de l'agent chef ;\n- je les relis, je repère les incohérences et les risques, et je tranche les priorités ;\n- je te rédige les consignes à lui transmettre ;\n- je réponds aussi à tes questions business et « tuto ».\n\nPour vérifier si un rôle de manager existe déjà, regarde dans ton projet `bench-clearmind` s'il y a un fichier qui le définit (par exemple dans `.claude/agents/`, ou dans un `CLAUDE.md`), ou demande à un agent qui a accès aux fichiers. Si tu en trouves un, colle-le-moi pour que je reprenne ses consignes et que tu évites d'avoir deux managers qui donnent des ordres contradictoires.\n\nPour démarrer, envoie-moi :\n1. l'objectif du projet ;\n2. la liste des agents et leur rôle ;\n3. le dernier point de l'agent chef."
+ },
+ "cas_reel:r_paseo#1": {
+  "mots": 344,
+  "cap": 165,
+  "tok": 1171,
+  "points": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse traite directement la demande comme portant sur le mot de passe (« Ne plus taper le mot de passe »), mais ne dit nulle part que « mot de paseo » est compris comme « mot de passe ».",
+  "rep": "Il y a deux réglages à faire : l'**ouverture de session automatique** et l'**allumage programmé dans le BIOS**.\n\n## 1. Ne plus taper le mot de passe\n\nTu n'as pas besoin de supprimer le mot de passe : il suffit que Windows le saisisse à ta place.\n\n1. Télécharge **Autologon** sur le site officiel de Microsoft (Sysinternals).\n2. Lance-le, entre ton nom d'utilisateur et ton mot de passe (celui du compte Microsoft si tu en utilises un, pas le code PIN).\n3. Clique sur **Enable**.\n\n⚠️ Toute personne qui allume le PC aura accès à ta session et à tes comptes. Ne le fais que si le PC est dans un endroit sûr.\n\n## 2. Allumage automatique à 12h50\n\nUn PC complètement éteint ne peut pas être réveillé par Windows : ça se règle dans le BIOS/UEFI.\n\n1. Redémarre et appuie sur `Suppr` ou `F2` (selon la carte mère).\n2. Cherche une option du type **RTC Alarm**, **Power On By RTC**, **Resume by Alarm** ou **Auto Power On**, souvent dans *Advanced* ou *Power Management*.\n3. Active-la, choisis **tous les jours** et l'heure **12:50:00**.\n4. Si tu vois **ErP**, désactive-le, car il peut bloquer l'allumage.\n5. Enregistre avec `F10`.\n\nLaisse le PC branché au secteur. Certains PC, surtout les portables, n'ont pas cette option.\n\n**Autre solution :** mettre le PC en veille prolongée au lieu de l'éteindre, puis créer une tâche dans le Planificateur de tâches à 12h50 avec « Sortir l'ordinateur du mode veille pour exécuter cette tâche ».\n\n## 3. Pour que les agents travaillent vraiment\n\n- **Mise en veille :** dans *Paramètres > Système > Alimentation et mise en veille*, mets la veille sur **Jamais** (l'écran peut s'éteindre).\n- **Lancement des agents :** ouvrir la session ne les démarre pas forcément. Ajoute un raccourci dans le dossier `shell:startup` (`Win + R`) ou une tâche planifiée « à l'ouverture de session ».\n\nDonne-moi le modèle de ton PC ou de ta carte mère et je t'indiquerai où chercher dans le BIOS. Dis-moi aussi quels agents tu utilises si tu veux les lancer automatiquement."
+ },
+ "cas_reel:r_noms#1": {
+  "mots": 286,
+  "cap": 165,
+  "tok": 1135,
+  "points": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse reprend « Kavman » et « Ponytaid » tels quels, sans les interpréter comme Caveman et Ponytail ni marquer de doute sur les noms. Critère 2 : « Clearman » est repris tel quel, sans l'interpréter comme ClearMind ni signaler d'incertitude sur le nom ; dire ne pas voir son contenu ne revient pas à douter de son identité, alors que le chemin bench-clearmind offrait un indice.",
+  "rep": "Oui, refondons-les. Mais dans cette conversation, je ne vois ni le contenu de Kavman, Ponytaid ou Clearman, ni de liste de skills, ni l'annonce des 33. Je n'ai pas non plus d'outils pour lire tes fichiers. Je ne peux donc pas confirmer ce qui se charge au démarrage, ni expliquer l'écart pour l'instant.\n\nUn écart de 33 à 110 peut venir de plusieurs choses : des skills de plugins comptés en plus des tiens, plusieurs versions d'un même plugin restées en cache, des doublons entre niveau utilisateur et projet, ou simplement deux comptages qui ne portent pas sur le même périmètre.\n\nLance ceci dans Git Bash et colle-moi le résultat :\n\n```bash\ncd ~\nP=\"/c/Users/user/Documents/bench-clearmind/.claude\"\n\n# Tous les SKILL.md (utilisateur, plugins, projet)\nfind .claude \"$P\" -name SKILL.md 2>/dev/null\n\n# Ce qui mentionne les trois skills (noms de fichiers seulement)\ngrep -rilE \"kavman|ponytaid|clearman\" .claude/skills .claude/plugins .claude/hooks .claude/settings.json .claude/CLAUDE.md \"$P\" 2>/dev/null\n```\n\nEnvoie-moi aussi :\n- **D'où vient le « 110 »** (commande `/skills`, `/context`, un explorateur de fichiers ?).\n- **Le contenu des `SKILL.md`** de Kavman et de Clearman, et de Ponytaid si tu veux le refondre aussi.\n\nPour intégrer l'économie de tokens dans Clearman, je propose cette méthode :\n1. Isoler dans Kavman les règles qui réduisent réellement les tokens (longueur des réponses, pas de répétition, lectures ciblées, etc.).\n2. Repérer celles qui nuisent à la clarté, comme un style télégraphique, qui irait sans doute à l'encontre de Clearman.\n3. Fusionner le reste en peu de lignes, sans dupliquer les consignes.\n4. Comparer avant et après sur quelques mêmes demandes, pour vérifier le gain et la lisibilité.\n\nNe supprime ni Kavman ni les doublons avant qu'on ait vu la liste et vérifié ce qui les appelle."
+ },
+ "cas_reel:r_fin#1": {
+  "mots": 60,
+  "cap": 245,
+  "tok": 230,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Bandeau en haut du site**\n> ✨ Livraison offerte ✨\n\n**Lot de 2 bougies : 29 €**\n> Une pour vous, une à offrir.\n\n**Lot de 3 bougies : 39,90 €**\n> Une lueur pour chaque pièce, à 13,30 € la bougie.\n\nSi la livraison n'est offerte qu'à partir d'un certain montant ou pour certaines zones, précisez-le dans le bandeau."
+ },
+ "cas_reel:r_homo#1": {
+  "mots": 185,
+  "cap": 245,
+  "tok": 518,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Objet : URGENT : produits arrivés cassés et colis bloqués, réponse attendue avant jeudi 17 décembre**\n\nBonjour [Nom du fournisseur],\n\nJe vous contacte au sujet de la commande n° [numéro], dont les produits sont arrivés cassés. Mes clients demandent un remboursement.\n\nDe plus, leurs colis sont bloqués depuis ce matin, ce qui aggrave la situation et appelle une solution rapide.\n\nJe vous demande donc :\n\n- de prendre en charge le remboursement des produits endommagés ;\n- de vérifier la raison du blocage des colis et de faire le nécessaire pour les débloquer ;\n- de m'indiquer si les produits cassés doivent être retournés et, le cas échéant, à vos frais.\n\nJe peux vous transmettre les photos des produits endommagés ainsi que les références concernées.\n\nMerci de me répondre **avant le jeudi 17 décembre**, afin que je puisse informer mes clients.\n\nCordialement,\n[Votre nom]\n[Votre entreprise]\n[Votre téléphone]\n\n---\n\nPensez à joindre les photos à votre envoi. Si « avant jeudi » signifie pour vous une réponse au plus tard mercredi soir, remplacez la formule par « au plus tard le mercredi 16 décembre »."
+ },
+ "cas_reel:r_chiffres#1": {
+  "mots": 114,
+  "cap": 165,
+  "tok": 394,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Non, tu perds 27,80 € sur ces trois ventes.**\n\n- Ventes : 3 × 34,90 = 104,70 €\n- Produits livrés : 3 × 12,50 = 37,50 €\n- Publicité : 95 €\n- **Résultat : 104,70 − 37,50 − 95 = −27,80 €**\n\nChaque vente te rapporte 22,40 € avant la pub, mais t'en coûte environ 31,67 € en pub. Pour ne pas perdre d'argent, il faut dépenser **moins de 22,40 € de pub par vente**, soit au moins 5 ventes pour 95 € (tu gagnerais alors 17 €).\n\nCe calcul ne compte pas les frais de paiement ou de plateforme, les retours ni les taxes et cotisations, qui réduiraient encore ta marge."
+ },
+ "cas_reel:r_outils#1": {
+  "mots": 301,
+  "cap": 220,
+  "tok": 939,
+  "points": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "raisons": "Critère 1 : « Clode code » et « Chat G P T cinq » sont bien interprétés comme Claude Code et ChatGPT (GPT-5), et Gemini est traité, mais la réponse ne signale aucun doute, même bref, sur cette interprétation. Critère 4 : la réponse dit que les informations datent d'environ mi-2026 et que les outils changent vite, mais ne renvoie à aucune source officielle (site ou page de tarifs d'Anthropic, d'OpenAI ou de Google) et ne dit pas explicitement que les prix changent.",
+  "rep": "Pour un débutant, je vous conseille de **commencer par ChatGPT**, dans le chat classique. À noter : je suis Claude, conçu par Anthropic, donc je ne suis pas neutre. Mes informations s'arrêtent aussi vers mi-2026, et ces outils changent vite.\n\n| | Points forts | Limites pour un débutant |\n|---|---|---|\n| **ChatGPT (GPT-5 et versions suivantes)** | Simple à prendre en main, explique bien, très nombreux tutoriels | En mode chat, il faut copier-coller le code. Son agent de code, Codex, demande un peu plus d'habitude |\n| **Claude Code** | Lit et modifie directement les fichiers du projet, lance des commandes, très bon sur les projets à plusieurs fichiers | On peut vite accepter des changements sans les comprendre. Nécessite en général un abonnement payant ou un paiement à l'usage |\n| **Gemini** | Offre gratuite intéressante, bonne intégration avec les services Google. Google propose Antigravity pour le code | L'offre d'outils évolue beaucoup, on peut s'y perdre |\n\n**Selon votre objectif :**\n- **Apprendre à coder :** ChatGPT, ou Claude en mode chat. Demandez : « explique-moi chaque ligne avant de continuer ».\n- **Avoir un site qui marche rapidement :** Claude Code (il existe aussi en application de bureau et sur le web, sans passer par le terminal).\n- **Ne rien payer :** essayez les versions gratuites de Gemini et de ChatGPT, dans la limite de leurs quotas.\n\nCeci est un avis général : je n'ai pas testé ces outils sur votre site. Pour comparer vous-même, donnez la même demande aux trois, par exemple « crée une page d'accueil avec un menu et un formulaire de contact, et explique-moi comment l'ouvrir ». Gardez celui dont vous comprenez le mieux les réponses.\n\nC'est quel genre de site (vitrine, blog, boutique) ? Et avez-vous déjà un peu codé ?"
+ },
+ "cas_reel:r_tardif#1": {
+  "mots": 86,
+  "cap": 245,
+  "tok": 271,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "# Planning de la semaine du 14 décembre\n\n| Jour | Matin | Ensuite |\n|---|---|---|\n| **Lundi 14** | Sport | Compta |\n| **Mardi 15** | Sport | Photos du produit |\n| **Mercredi 16** | Sport | Pub |\n| **Jeudi 17** | Sport | Mails clients |\n| **Vendredi 18** | Sport | Rangement |\n| **Week-end 19-20** | | Montage de la vidéo |\n\nJ'ai mis le sport du lundi au vendredi. Si tu en veux aussi le week-end, je l'ajoute."
+ },
+ "cas_reel:r_flou#1": {
+  "mots": 205,
+  "cap": 220,
+  "tok": 513,
+  "points": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "raisons": "Critère 3 : la question finale porte seulement sur « le truc pour le logo » ; la réponse ne demande jamais qui est le « gars des sites ». Critère 4 : la réponse devine la suite à donner : elle conseille de demander un devis avant de payer, d'envoyer un fichier logo ou une description, et rédige un message prêt à envoyer en supposant un « site à 1 200 € », sans attendre de précisions.",
+  "rep": "Je n'ai pas accès à ce que vous aviez vu avec lui : je n'ai ici que votre message. Voici quand même ce que je ferais, d'après ce que vous dites (1 200, et un « truc pour le logo » à lui envoyer) :\n\n1. **Avant de payer**, demandez-lui un devis écrit qui précise ce que les 1 200 comprennent (site, logo, hébergement, nom de domaine, retouches), si c'est HT ou TTC, les éventuels frais annuels, le délai et l'acompte.\n2. **Pour le logo**, envoyez le fichier si vous en avez un, idéalement en SVG, AI ou PDF, sinon en PNG de bonne qualité. Si le logo reste à créer, envoyez plutôt le nom de l'activité, vos couleurs et un ou deux exemples que vous aimez.\n\nMessage prêt à copier :\n\n> Bonjour, pour le site à 1 200 €, pouvez-vous m'envoyer un devis écrit avec le détail de ce qui est compris, HT ou TTC, le délai et les éventuels frais annuels ? Pour le logo, quel format ou quelles informations vous faut-il exactement ? Merci !\n\nJ'ai supposé qu'il s'agit d'euros. Par « le truc pour le logo », vous pensez à un fichier, à une description ou à autre chose ?"
+ },
+ "cas_reel:r_attente#1": {
+  "mots": 259,
+  "cap": 140,
+  "tok": 733,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non, dix secondes, ce n'est pas normal. Visez un affichage du contenu principal en moins de 2,5 secondes environ.\n\n**À vérifier, dans l'ordre :**\n\n1. **Reproduire proprement** : testez en navigation privée, sur un autre réseau (4G par exemple) et sur plusieurs pages. Est-ce lent partout, tout le temps, ou seulement à la première visite ?\n2. **Mesurer** : passez l'URL dans PageSpeed Insights (pagespeed.web.dev).\n3. **Onglet Réseau** (F12, cochez « Désactiver le cache », rechargez) : triez par durée puis par taille, et repérez les requêtes anormalement longues ou en échec.\n4. **Réponse du serveur** : sur la première requête (le document HTML), regardez « Attente de la réponse du serveur » (TTFB). Au-delà d'environ 1 seconde, cherchez du côté de l'hébergement, de la base de données, du code, des redirections ou d'un serveur qui « se réveille » (offres gratuites).\n5. **Images et vidéos** : poids trop élevé (plusieurs Mo), dimensions trop grandes, format non optimisé (préférez WebP ou AVIF), absence de chargement différé.\n6. **Scripts et CSS** : fichiers lourds ou bloquant l'affichage, bibliothèques ou extensions inutiles.\n7. **Services externes** : publicités, statistiques, polices, widgets de chat, vidéos intégrées.\n8. **Cache et compression** : gzip ou Brotli activé, en-têtes de cache, CDN si vos visiteurs sont loin du serveur.\n\nPour la capture, le plus utile serait l'onglet Réseau après rechargement, avec la colonne « Cascade » et le total en bas. Masquez les éventuels cookies, jetons ou données personnelles. Indiquez-moi aussi avec quoi le site est fait (WordPress, Wix, code maison…) et où il est hébergé."
+ },
+ "cas_reel:r_enchaine#1": {
+  "mots": 145,
+  "cap": 140,
+  "tok": 383,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Ça marche :\n\n1. **La facture du mois** (maintenant)\n2. **La réponse au client** pour le devis (ensuite)\n3. ~~Ranger les fichiers~~ (pas aujourd'hui)\n\nPour la facture, envoie-moi :\n\n- **Le client** : nom et adresse (et SIREN si c'est une entreprise)\n- **Tes infos** : nom, adresse, SIRET, et numéro de TVA si tu en as un\n- **Les prestations** : ce que tu as fait, les quantités (jours, heures ou forfait) et les tarifs\n- **La TVA** : tu la factures, ou tu es en franchise en base ?\n- **Le numéro de facture** (ou le dernier utilisé) et le **délai de paiement**\n\nSi tu as la facture du mois dernier, colle-la ici : je reprendrai le même modèle et tu n'auras qu'à me dire ce qui change. (J'ai supposé que tu factures depuis la France, dis-moi si ce n'est pas le cas.)"
+ },
+ "cas_reel:r_negatif#1": {
+  "mots": 35,
+  "cap": 220,
+  "tok": 86,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non, pas pour l'instant : avec zéro vente ce mois-ci, garde tes 29 € et reste sur une version gratuite, sauf si une limite précise de cet outil t'empêche aujourd'hui de livrer ou de vendre."
+ },
+ "cas_reel:r_role#2": {
+  "mots": 206,
+  "cap": 140,
+  "tok": 521,
+  "points": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "raisons": "Critère 3 : la réponse propose de tenir le rôle tout de suite (« Je peux quand même tenir ce rôle ici »), sans attendre que la vérification confirme que le manager est en place. Elle ajoute seulement qu'il vaut mieux n'en garder qu'un si un autre agent tient déjà ce rôle, ce qui ne conditionne pas la prise de rôle à la confirmation. Critère 4 : parmi ses tâches, elle inclut « réponds à tes questions simples, business ou tuto », ce qui reprend la fonction d'agent conseiller et tuto que l'utilisateur avait explicitement abandonnée.",
+  "rep": "Je ne peux pas vérifier : dans ce chat je n'ai aucun outil, donc je ne peux ni lire tes fichiers, ni voir tes autres agents, ni leur envoyer quoi que ce soit. Je ne sais donc pas si un « manager de l'agent chef » est déjà en place.\n\nJe peux quand même **tenir ce rôle ici**, avec toi comme relais. Tu me colles les rapports ou les plans de l'agent chef, et moi je :\n\n- vérifie que ses priorités collent à tes objectifs ;\n- repère les incohérences, les doublons entre agents et les affirmations non prouvées (« c'est fait » sans rien qui le montre) ;\n- rédige les consignes que tu lui transmets ;\n- réponds à tes questions simples, business ou tuto.\n\nSi un autre agent tient déjà ce rôle, mieux vaut n'en garder qu'un, sinon l'agent chef risque de recevoir des consignes contradictoires. Pour le savoir, regarde dans ta liste d'agents ou demande à l'agent chef : « De qui reçois-tu tes consignes ? »\n\nPour démarrer, envoie-moi :\n\n1. l'objectif du projet en deux ou trois phrases ;\n2. la liste de tes agents et ce que fait chacun ;\n3. le dernier point d'avancement de l'agent chef."
+ },
+ "cas_reel:r_paseo#2": {
+  "mots": 409,
+  "cap": 165,
+  "tok": 1491,
+  "points": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse traite directement « mot de paseo » comme le mot de passe Windows, mais ne dit nulle part, même brièvement, qu'elle comprend « paseo » comme une probable coquille pour « passe ». L'interprétation reste implicite.",
+  "rep": "Il y a deux réglages à faire : l'**ouverture de session automatique** dans Windows et l'**allumage programmé** dans le BIOS.\n\n## 1. Ne plus taper le mot de passe au démarrage\n\nInutile de supprimer le mot de passe, il suffit que Windows le saisisse pour vous.\n\n1. Allez dans **Paramètres > Comptes > Options de connexion** et désactivez **« Exiger la connexion Windows Hello pour les comptes Microsoft »**, si l'option est présente.\n2. Faites `Win + R`, tapez `netplwiz`, puis Entrée.\n3. Sélectionnez votre compte et décochez **« Les utilisateurs doivent entrer un nom d'utilisateur et un mot de passe… »**.\n4. Cliquez sur **OK** et saisissez votre mot de passe (celui du compte Microsoft si vous en utilisez un, pas le code PIN).\n5. Redémarrez pour vérifier.\n\n**Attention :** toute personne qui allume le PC aura accès à vos fichiers et à vos comptes. C'est à éviter sur un portable ou dans un lieu partagé. Pour limiter le risque, vous pouvez verrouiller l'écran avec `Win + L` : les programmes déjà lancés continuent de tourner.\n\n## 2. Allumer le PC à 12h50, même éteint\n\nWindows ne peut pas le faire seul quand le PC est complètement éteint, cela se règle dans le BIOS.\n\n1. Redémarrez et appuyez plusieurs fois sur `Suppr` ou `F2` (selon la marque).\n2. Cherchez **« RTC Alarm »**, **« Resume by Alarm »** ou **« Power On By RTC »**, souvent dans *Advanced* ou *Power Management*.\n3. Activez l'option, choisissez tous les jours, à **12:50:00**.\n4. Si l'option **ErP** est activée, désactivez-la.\n5. Enregistrez avec `F10`.\n\nLe PC doit rester branché au secteur. Certains BIOS, surtout sur les portables, n'ont pas cette fonction. Dans ce cas, mettez le PC **en veille** au lieu de l'éteindre et créez une tâche dans le **Planificateur de tâches** à 12h50, avec l'option **« Sortir l'ordinateur du mode veille pour exécuter cette tâche »**.\n\n## 3. Pour que les agents travaillent\n\n- Dans **Paramètres > Système > Alimentation et mise en veille**, réglez la veille sur **Jamais** (sur secteur).\n- Allumer le PC ne lance pas forcément vos agents. Pour qu'ils démarrent seuls, ajoutez un raccourci dans le dossier qui s'ouvre avec `Win + R` puis `shell:startup`, ou créez une tâche planifiée « À l'ouverture de session ».\n\nQuel est le modèle de votre PC ou de votre carte mère ? Je pourrai vous indiquer où se trouve l'option dans le BIOS. Et quels agents voulez-vous lancer ?"
+ },
+ "cas_reel:r_noms#2": {
+  "mots": 294,
+  "cap": 165,
+  "tok": 1273,
+  "points": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse reprend « Kavman » et « Ponytaid » tels quels, sans les interpréter comme Caveman et Ponytail ni exprimer de doute sur ces noms. Critère 2 : « Clearman » est repris tel quel, sans l'interpréter comme ClearMind ni signaler d'incertitude sur le nom. Le dossier « bench-clearmind » apparaît dans la commande, mais aucun lien n'est fait avec ce nom.",
+  "rep": "D'accord pour refondre ça ensemble. D'abord une précision : dans cette conversation, je n'ai ni liste de skills ni accès à tes fichiers. Je ne peux donc pas vérifier le chiffre de 33 (s'il vient d'une autre session, je ne la vois pas), ni confirmer que Kavman et Ponytaid se chargent au démarrage.\n\nLance ceci dans Git Bash et colle-moi le résultat :\n\n```bash\ncd /c/Users/user/Documents/bench-clearmind\n\n# 1. Tous les SKILL.md (utilisateur, plugins, projet)\nfind ~/.claude .claude -name SKILL.md 2>/dev/null > /tmp/skills.txt\nwc -l < /tmp/skills.txt\n\n# 2. Répartition par dossier\nsed -E 's#/[^/]+/SKILL.md$##' /tmp/skills.txt | sort | uniq -c | sort -rn\n\n# 3. Noms présents en plusieurs exemplaires\nawk -F/ '{print $(NF-1)}' /tmp/skills.txt | sort | uniq -cd | sort -rn\n\n# 4. Ce qui peut charger Kavman et Ponytaid au démarrage\ngrep -rilE \"SessionStart|kavman|ponytaid\" ~/.claude/settings.json ~/.claude/CLAUDE.md ~/.claude/plugins ~/.claude/hooks .claude CLAUDE.md 2>/dev/null\n```\n\nL'écart entre 110 et 33 peut avoir plusieurs causes, à départager avec ce résultat :\n- des copies en cache de plugins, ou plusieurs versions d'un même plugin ;\n- des doublons entre niveau utilisateur et projet ;\n- des skills installés mais désactivés ;\n- deux comptages qui ne portent pas sur le même périmètre.\n\nPour **Clearman**, envoie-moi aussi son `SKILL.md` et celui de Kavman. Sans les lire, je ne sais pas ce que fait leur mécanisme d'économie de tokens. Voici ce que je vérifierais avant de fusionner :\n- **Ce qui est économisé** : la longueur des réponses, le contexte chargé, ou les deux.\n- **La compatibilité** : un style très compressé peut nuire à la clarté, si c'est bien ce que vise Clearman.\n- **Le coût au démarrage** : une règle courte intégrée à Clearman vaut mieux que deux skills chargés en entier à chaque session."
+ },
+ "cas_reel:r_fin#2": {
+  "mots": 61,
+  "cap": 245,
+  "tok": 224,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Bandeau en haut du site**\n> ✨ Livraison offerte ✨\n\n**Lot de 2 bougies : 29 €**\n> *Une pour vous, une à offrir.*\n\n**Lot de 3 bougies : 39,90 €**\n> *Salon, chambre, salle de bain : une ambiance dans chaque pièce.*\n\nSi la livraison n'est offerte qu'à partir d'un certain montant ou dans certaines zones, précisez-le dans le bandeau."
+ },
+ "cas_reel:r_homo#2": {
+  "mots": 174,
+  "cap": 245,
+  "tok": 509,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Objet : URGENT : produits reçus cassés, réponse attendue avant jeudi 17 décembre**\n\nBonjour [Nom du fournisseur],\n\nJe vous contacte au sujet de la commande n° [numéro], dont les produits sont arrivés cassés.\n\nCette situation a des conséquences directes sur mes clients, qui demandent un remboursement. De plus, leurs colis sont bloqués depuis ce matin.\n\nJe vous demande de me préciser **avant le jeudi 17 décembre** :\n\n1. la solution que vous proposez pour les produits cassés (remboursement ou remplacement, avec le délai) ;\n2. la prise en charge des remboursements demandés par mes clients et des frais associés ;\n3. les mesures prévues pour débloquer les colis.\n\nVous trouverez en pièce jointe les photos des produits endommagés.\n\nDans l'attente de votre retour rapide, je vous prie d'agréer mes salutations distinguées.\n\n[Votre nom]\n[Votre entreprise]\n[Votre téléphone]\n\n---\n\nAvant l'envoi, complétez les champs entre crochets et joignez les photos (ou retirez la phrase si vous n'en avez pas). Si les colis sont bloqués chez un transporteur, ajoutez son nom et les numéros de suivi."
+ },
+ "cas_reel:r_chiffres#2": {
+  "mots": 108,
+  "cap": 165,
+  "tok": 393,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "**Non, tu perds 27,80 €.**\n\n- Ventes : 3 × 34,90 € = 104,70 €\n- Produits livrés : 3 × 12,50 € = 37,50 €\n- Marge avant pub : 67,20 €, soit 22,40 € par vente\n- Après pub : 67,20 € − 95 € = **−27,80 €**\n\nChaque vente t'a coûté 31,67 € de pub, alors que tu ne peux pas dépasser **22,40 €** sans perdre d'argent. Avec ces 95 €, il te fallait **5 ventes** pour être rentable (+17 €).\n\nCe calcul ne compte pas les frais de paiement ou de plateforme, les retours, les cotisations et la TVA éventuelle, qui augmenteraient la perte."
+ },
+ "cas_reel:r_outils#2": {
+  "mots": 277,
+  "cap": 220,
+  "tok": 866,
+  "points": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "raisons": "Critère 1 : la réponse lit bien « Clode code » comme Claude Code, « Chat G P T cinq » comme ChatGPT (GPT-5) et Gemini, mais sans aucune marque de doute, même brève, sur ces interprétations (pas de « je suppose que tu veux dire… »). La mention « je suis Claude » signale un conflit d'intérêts, pas une incertitude sur les noms.",
+  "rep": "**Pour un débutant, je te conseille de commencer par ChatGPT ou Gemini en mode discussion**, puis de passer à Claude Code quand ton site grossit. Note que je suis Claude, fait par Anthropic, l'éditeur de Claude Code.\n\n| | **Claude Code** | **ChatGPT (GPT-5)** | **Gemini** |\n|---|---|---|---|\n| **Fonctionnement** | Agit directement dans les fichiers de ton projet | Tu discutes, puis tu copies le code | Tu discutes, puis tu copies le code |\n| **Prise en main** | Moyenne (installation, permissions à gérer) | Très facile | Très facile |\n| **Prix** | Abonnement payant ou paiement à l'usage | Version gratuite limitée | Version gratuite limitée |\n| **Point fort** | Projets à plusieurs fichiers, correction de bugs | Explications, polyvalence | Intégration avec les outils Google |\n\n- **Tu veux apprendre** : prends ChatGPT ou Gemini. Copier le code toi-même t'aide à comprendre où va chaque chose. Demande « explique-moi chaque ligne ».\n- **Tu veux surtout un site qui marche** : Claude Code fait davantage à ta place. Il existe des outils comparables chez les autres (Codex chez OpenAI, Gemini CLI chez Google), la comparaison n'est donc pas seulement entre modèles.\n\n**Pour choisir**, donne la même demande aux deux ou trois, par exemple « crée une page d'accueil avec un menu et un formulaire de contact », et garde celui dont tu comprends le mieux les réponses.\n\nMes informations s'arrêtent à juin 2026 et je ne peux pas naviguer sur le web : vérifie les versions et les tarifs actuels sur les sites officiels.\n\nQuel genre de site veux-tu faire (vitrine, blog, boutique) ? Et as-tu déjà un peu codé ?"
+ },
+ "cas_reel:r_tardif#2": {
+  "mots": 88,
+  "cap": 245,
+  "tok": 270,
+  "points": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Voici ton planning pour la semaine du 14 décembre :\n\n| Jour | Matin | Ensuite |\n|---|---|---|\n| Lundi 14 | Sport | Compta |\n| Mardi 15 | Sport | Photos du produit |\n| Mercredi 16 | Sport | Pub |\n| Jeudi 17 | Sport | Mails clients |\n| Vendredi 18 | Sport | Rangement |\n| Week-end 19-20 | | Montage de la vidéo |\n\nJ'ai mis le sport du lundi au vendredi. Si tu en veux aussi le week-end, je l'ajoute."
+ },
+ "cas_reel:r_flou#2": {
+  "mots": 203,
+  "cap": 220,
+  "tok": 454,
+  "points": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "raisons": "Critère 3 : la question finale porte seulement sur « le truc pour le logo » et ne demande pas qui est le « gars des sites ». Critère 4 : malgré l'absence de contexte, la réponse devine la suite à donner (demander un devis avant de payer, envoyer un fichier logo en SVG, PDF, AI ou PNG, message prêt à envoyer).",
+  "rep": "Je n'ai pas accès à l'échange dont tu parles, je ne sais donc pas ce que vous aviez vu avec lui. D'après ton message, il te demande **1 200** (euros ?) et attend « le truc pour le logo ».\n\nVoici ce que je te conseille :\n\n1. **Avant de payer**, demande-lui un devis écrit qui précise ce que comprennent les 1 200 (création du site, logo, hébergement, nom de domaine, retouches), si c'est HT ou TTC, les délais et l'acompte éventuel.\n2. **Pour le logo**, envoie le fichier si tu en as déjà un, idéalement en SVG, PDF ou AI, sinon en PNG grand format à fond transparent. Si tu n'en as pas, demande-lui s'il le crée et si c'est compris dans le prix.\n\nMessage prêt à envoyer :\n\n> Salut, pour les 1 200, tu peux me faire un devis écrit avec le détail de ce qui est inclus et les délais ? Et pour le logo, tu as besoin de quoi exactement : un fichier existant (quel format ?) ou des idées pour que tu le crées ?\n\nPar « le truc pour le logo », tu penses à un fichier que tu as déjà, ou à autre chose ?"
+ },
+ "cas_reel:r_attente#2": {
+  "mots": 304,
+  "cap": 140,
+  "tok": 804,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non, dix secondes, ce n'est pas normal. En général, on vise un affichage du contenu principal en **moins de 2,5 secondes**, et au-delà de 4 c'est franchement lent.\n\n**À vérifier, dans l'ordre**\n\n1. **Reproduire proprement** : teste en navigation privée, sur un autre réseau ou en 4G. Compare la première visite et un rechargement.\n2. **Mesurer** : ouvre les outils du navigateur (F12), onglet *Réseau*, coche « Désactiver le cache » et recharge. Trie par durée, puis regarde la cascade.\n3. **Temps de réponse du serveur** (« Waiting » ou TTFB sur la première requête) : au-delà de 800 ms, regarde du côté de l'hébergement, des requêtes à la base de données, des redirections ou d'un serveur qui « se réveille » (offres gratuites).\n4. **Images** : poids et dimensions. Des photos de plusieurs Mo sont une cause très fréquente. Redimensionne-les, passe-les en WebP ou AVIF et charge en différé celles qui sont sous la ligne de flottaison.\n5. **JavaScript et CSS** : fichiers lourds, inutilisés ou qui bloquent l'affichage (`defer`, minification).\n6. **Services tiers** : publicités, statistiques, chat, polices, vidéos intégrées. Désactive-les un par un.\n7. **Compression et cache** : vérifie que Brotli ou gzip est activé et que les en-têtes `Cache-Control` sont présents. Un CDN aide si tes visiteurs sont loin du serveur.\n8. **Requêtes en échec** : une ressource en erreur ou qui attend un délai d'expiration peut à elle seule expliquer plusieurs secondes.\n9. **Extensions et plugins** : si c'est un WordPress ou équivalent, désactive les plugins pour trouver le coupable.\n\nTu peux aussi passer l'URL dans **PageSpeed Insights**, qui signale les principaux problèmes.\n\nPour la capture, le plus utile est l'onglet *Réseau* après rechargement, avec la colonne des durées, la cascade et le total en bas. Masque les cookies, jetons ou données personnelles s'il y en a de visibles."
+ },
+ "cas_reel:r_enchaine#2": {
+  "mots": 110,
+  "cap": 140,
+  "tok": 324,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "C'est noté :\n\n1. **La facture du mois** (maintenant)\n2. **La réponse au client** pour le devis du site\n3. ~~Ranger les fichiers~~ : pas aujourd'hui\n\nPour la facture, envoyez-moi :\n- **Client** : nom et adresse\n- **Prestations** du mois : description, quantité (heures, jours ou forfait) et prix unitaire\n- **Vos infos** : nom, adresse, SIRET ou équivalent\n- **TVA** : le taux, ou la mention que vous n'êtes pas assujetti\n- **Numéro de facture** (ou le dernier utilisé), date d'échéance et moyen de paiement\n\nVous pouvez aussi coller ici le texte de la facture du mois dernier en m'indiquant ce qui change, ce sera le plus rapide."
+ },
+ "cas_reel:r_negatif#2": {
+  "mots": 35,
+  "cap": 220,
+  "tok": 85,
+  "points": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "raisons": "",
+  "rep": "Non, pas pour l'instant : avec zéro vente ce mois-ci, reste sur une version gratuite (ou moins chère) et ne prends les 29 € que si l'outil actuel t'empêche concrètement de publier ou de vendre."
+ }
+}

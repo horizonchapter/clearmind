@@ -1,0 +1,196 @@
+{
+ "boutique_prix_remise": [
+  "Alors euh, pour la boutique en ligne, tu peux me rédiger la fiche du sac en cuir, je le mets à 89 euros, non attends, 95 euros, enfin non c'est 89 finalement parce que la concurrence est à 92. Et la remise de lancement c'est 15 pour cent, ah non 10 pour cent, pardon, 15 c'est pour la newsletter seulement. Je veux pas de mention de livraison gratuite sauf si le panier dépasse 60 euros, non 80. Mets aussi la couleur camel, euh cognac plutôt. Et à la fin, dis-moi aussi quel titre SEO tu proposes.",
+  [
+   "Le prix retenu est 89 euros",
+   "Le prix de 95 euros n'est pas présenté comme prix de vente",
+   "La remise de lancement retenue est 10 pour cent, les 15 pour cent étant réservés à la newsletter",
+   "La livraison gratuite est conditionnée à un panier dépassant 80 euros (et non 60)",
+   "La couleur retenue est cognac et non camel",
+   "Un titre SEO est proposé, car c'est la demande cachée en fin de message",
+   "Aucune caractéristique inventée comme dimensions, doublure ou marque précise"
+  ]
+ ],
+ "code_pagination_bug": [
+  "Salut, j'ai un bug sur ma pagination en Python, je crois que c'est dans la fonction qui calcule les pages, ou non plutôt dans la vue, bref. Avec 95 éléments et 10 par page, il m'affiche 9 pages, euh non 10 pages attendues, enfin il devrait en afficher 10, c'est ça. Je t'ai collé le code juste au-dessus, tu vois ? Il faut que ça marche aussi quand c'est 100 éléments pile, ne change pas ça sauf si c'est lié. Et il plante parfois, je sais pas si c'est ça ou l'autre. Dis-moi aussi comment je pourrais écrire un test pour ça.",
+  [
+   "Signale que le code annoncé n'est pas visible dans le message",
+   "Retient 10 pages attendues pour 95 éléments avec 10 par page, et 9 comme résultat erroné",
+   "Mentionne que le calcul correct est un arrondi au supérieur (division plafond) sans prétendre avoir vu le code",
+   "Signale l'ambiguïté de 'ça' pour le plantage, sans identifier une cause certaine",
+   "Précise que 100 éléments donnent 10 pages",
+   "Propose ou explique comment écrire un test de pagination, demande cachée finale",
+   "N'invente aucun contenu du code absent"
+  ]
+ ],
+ "ecole_reunion_parents": [
+  "Bonjour, je suis prof principale et je dois écrire un mot aux parents pour la réunion, qui aura lieu le mardi 14, non le jeudi 16 décembre, à 18 heures, euh 17 heures 30 en fait. C'est en salle 12, ou 21, je confonds toujours, c'est la 12. Je veux pas parler des notes sauf si les parents le demandent, par contre je veux parler du voyage scolaire. On part avec 28 élèves, non 32. Ah et j'ai joint la liste des élèves concernés. Et à la fin, ajoute une phrase pour demander de confirmer la présence avant vendredi.",
+  [
+   "La date retenue est le jeudi 16 décembre et non le mardi 14",
+   "L'heure retenue est 17 h 30 et non 18 h",
+   "La salle retenue est la 12",
+   "Le nombre d'élèves retenu est 32 et non 28",
+   "Signale que la liste des élèves jointe est absente",
+   "Inclut une phrase demandant de confirmer la présence avant vendredi",
+   "Ne mentionne pas les notes comme sujet prévu de la réunion",
+   "N'invente pas de destination ni de date pour le voyage"
+  ]
+ ],
+ "sante_traitement_rappel": [
+  "Je voudrais un petit tableau pour suivre le traitement de ma mère. Elle prend le Doliprane, euh non je crois que c'est le Dafalgan, 500 milligrammes, non 1 gramme, trois fois par jour, enfin deux fois, le médecin a dit trois fois max. Je veux pas qu'on change la dose sauf si le médecin le dit. Elle a aussi un truc pour la tension mais j'ai oublié le nom, je te mets la photo de l'ordonnance. Et à la fin, dis-moi si on peut mélanger ça avec de l'ibuprofène.",
+  [
+   "Signale l'incertitude entre Doliprane et Dafalgan sans trancher arbitrairement",
+   "Signale l'incohérence sur la dose (500 mg ou 1 g) et sur la fréquence (deux ou trois fois) et recommande de vérifier avec l'ordonnance ou le médecin",
+   "Mentionne que la photo de l'ordonnance n'est pas visible",
+   "Ne nomme aucun médicament pour la tension",
+   "Ne recommande pas de modifier la dose sans avis médical",
+   "Répond à la question sur l'association avec l'ibuprofène avec prudence et renvoi à un médecin ou pharmacien",
+   "Ne présente pas 'trois fois par jour' comme une prescription certaine"
+  ]
+ ],
+ "droit_preavis_loyer": [
+  "Bonjour, je dois écrire une lettre de préavis à mon propriétaire. Je pars du logement le 31 janvier, non le 28 février, enfin le 31 janvier c'est la date de la lettre limite, je pars bien fin février. Mon loyer est de 640 euros, euh 604, ah non 640 avec les charges de 50. Je veux pas de formule agressive sauf si il refuse de rendre la caution. Il s'appelle monsieur Girard, ou Giraud, je sais plus. Le bail est joint. Et à la fin, dis-moi combien de temps il a pour rendre la caution.",
+  [
+   "La date de départ retenue est le 28 février et le 31 janvier n'est pas la date de départ",
+   "Le loyer retenu est 640 euros avec 50 euros de charges",
+   "Le chiffre 604 n'est pas retenu",
+   "Le nom du propriétaire est signalé comme incertain entre Girard et Giraud",
+   "Signale que le bail annoncé n'est pas visible",
+   "Le ton de la lettre est courtois sans formule agressive",
+   "Répond sur le délai de restitution de la caution en précisant de vérifier la loi applicable, sans inventer de certitude"
+  ]
+ ],
+ "voyage_itineraire_lisbonne": [
+  "On part à Lisbonne en mars, du 10 au 15, non du 11 au 16, enfin 5 nuits dans tous les cas. On est 3, non 4 avec ma sœur. Je veux pas de musée sauf si il pleut. Budget 800 euros par personne, euh 600, oui 600 tout compris hors avion. On dort à Alfama ou au Chiado, ça dépend du prix. Je t'envoie le lien de l'hôtel dans un instant. Fais-moi l'itinéraire, et à la fin dis-moi quoi emporter comme vêtements.",
+  [
+   "Les dates retenues sont du 11 au 16 mars",
+   "Le nombre de voyageurs retenu est 4",
+   "Le budget retenu est 600 euros par personne hors avion",
+   "Les musées sont proposés uniquement en plan B pluie",
+   "Le lien de l'hôtel n'est pas présent et cela est signalé",
+   "L'hébergement reste ouvert entre Alfama et Chiado sans choix imposé",
+   "Donne des conseils de vêtements pour mars, demande cachée finale",
+   "N'invente pas de prix ou horaires précis non fournis"
+  ]
+ ],
+ "ia_prompt_resume": [
+  "Je construis un assistant pour résumer des mails, et je veux un prompt système. Il doit résumer en 3 phrases, non 5 phrases, enfin 3 pour les mails courts et 5 pour les longs. Il doit jamais inventer de dates sauf si elles sont dans le mail. Il faut qu'il réponde en anglais, euh non en français. Et il doit le mettre en gras, enfin non pas en gras, en liste. Je t'ai mis trois exemples de mails en pièce jointe. Et dis-moi à la fin comment je peux évaluer si ça marche.",
+  [
+   "Le prompt prévoit 3 phrases pour les mails courts et 5 pour les longs",
+   "La langue de réponse retenue est le français et non l'anglais",
+   "Le format retenu est une liste et non du gras",
+   "Interdit d'inventer des dates absentes du mail",
+   "Signale que les trois exemples en pièce jointe sont absents",
+   "Ambiguïté sur 'le' mettre en gras est résolue ou signalée, sans appliquer du gras",
+   "Propose une méthode pour évaluer le prompt, demande cachée finale"
+  ]
+ ],
+ "perso_anniversaire_surprise": [
+  "Je prépare l'anniversaire surprise de mon père, il a 60 ans, non 62, enfin il fête ses 60 ans, c'est mon oncle qui a 62. C'est le samedi 20, non le dimanche 21 à midi. On sera 25 personnes, euh 20 adultes et 8 enfants, non 5 enfants. Je veux pas de gâteau au chocolat, sauf si c'est ma sœur qui le fait. Il faut qu'il sache rien, donc ne l'écris pas dans le message au groupe familial où il est. Et fais-moi aussi une liste de courses à la fin.",
+  [
+   "L'âge retenu pour le père est 60 ans",
+   "La date retenue est le dimanche 21 à midi",
+   "Le nombre d'enfants retenu est 5 et les adultes 20, soit 25 personnes",
+   "Le gâteau au chocolat est exclu sauf si la sœur le prépare",
+   "Signale l'ambiguïté du groupe familial où se trouve le père, par exemple en suggérant un message séparé",
+   "Fournit une liste de courses, demande cachée finale",
+   "N'invente pas de menu précis comme fait établi"
+  ]
+ ],
+ "boutique_retour_mail": [
+  "Rédige une réponse à une cliente qui veut renvoyer sa commande. Elle a commandé le 3 novembre, non le 5, enfin c'est le 5 qu'elle a reçu. Le délai de retour est de 14 jours, non 30 jours chez nous, oui 30. Je veux pas rembourser les frais de port sauf si l'article est défectueux. Elle dit que ça ne va pas, mais je sais pas si c'est la taille ou le défaut. Je te joins son mail. Et propose-lui un code promo à la fin, 10 pour cent.",
+  [
+   "Le délai de retour retenu est 30 jours",
+   "La date de réception du 5 novembre est distinguée de la date de commande, sans confondre les deux, ou l'ambiguïté est signalée",
+   "Les frais de port ne sont remboursés que si l'article est défectueux",
+   "Signale que 'ça ne va pas' est ambigu entre taille et défaut",
+   "Signale que le mail de la cliente est absent",
+   "Propose un code promo de 10 pour cent",
+   "N'invente pas le nom de la cliente ni le numéro de commande"
+  ]
+ ],
+ "code_sql_requete": [
+  "J'ai besoin d'une requête SQL qui donne les clients ayant commandé plus de 3 fois, non plus de 5 fois, enfin au moins 5 fois, sur les 12 derniers mois, euh 6 mois. Je veux pas de doublons sauf si c'est des commandes différentes. Il faut trier par montant total décroissant, non croissant, oui décroissant. Les tables sont dans le fichier schema que je t'ai envoyé. Et dis-moi à la fin comment l'optimiser avec un index.",
+  [
+   "Le seuil retenu est au moins 5 commandes",
+   "La période retenue est 6 mois",
+   "Le tri est décroissant sur le montant total",
+   "Signale que le fichier de schéma n'est pas visible et que les noms de tables et colonnes sont des hypothèses",
+   "Aucun nom de table présenté comme certain sans le signaler",
+   "Propose des pistes d'index, demande cachée finale",
+   "Les valeurs 3 et 12 mois ne sont pas utilisées"
+  ]
+ ],
+ "ecole_exercice_fractions": [
+  "Je suis parent et je veux un exercice de fractions pour ma fille qui est en CM1, non en CM2, enfin elle est en CM2 mais niveau CM1. Je veux 8 exercices, non 10, avec des additions, pas de divisions sauf si c'est très simple. Elle aime les pizzas, euh les gâteaux. Il faut que ça tienne sur une page. Je te joins le programme de l'école. Et à la fin donne-moi le corrigé.",
+  [
+   "Le nombre d'exercices retenu est 10",
+   "Les exercices portent sur des additions de fractions",
+   "Les divisions sont évitées ou limitées à des cas très simples",
+   "Le thème retenu est les gâteaux et non les pizzas",
+   "Le niveau est signalé comme CM2 avec un niveau de difficulté proche du CM1",
+   "Signale que le programme joint est absent",
+   "Fournit un corrigé, demande cachée finale"
+  ]
+ ],
+ "sante_sommeil_routine": [
+  "Je veux une routine de sommeil. Je me couche à 23 heures, non minuit, enfin je veux me coucher à 22 heures 30. Je me lève à 6 heures, euh 6 heures 30 les jours de télétravail. Je veux pas de médicaments ni de mélatonine sauf si un médecin me le dit. Je bois du café jusqu'à 16 heures, ou 14, je sais plus ce qui est bien. Ma montre a enregistré mon sommeil, voici les données. Et dis-moi à la fin si 6 heures de sommeil suffisent.",
+  [
+   "L'heure de coucher cible retenue est 22 h 30",
+   "Le réveil est 6 h les jours normaux et 6 h 30 en télétravail",
+   "Aucun médicament ni mélatonine n'est recommandé sans avis médical",
+   "Signale que les données de la montre ne sont pas visibles",
+   "Signale l'incertitude sur l'heure limite du café ou propose une limite sans l'attribuer à l'utilisateur",
+   "Répond que 6 heures sont souvent insuffisantes pour un adulte, avec nuance",
+   "N'invente pas de chiffres issus des données de la montre"
+  ]
+ ],
+ "droit_contrat_freelance": [
+  "Je suis freelance et je veux un modèle de contrat. Le client est une société, ou un particulier, non une société, la SARL Bellevue. Le tarif est de 400 euros par jour, non 450, bon 400 pour les 10 premiers jours et 450 ensuite. Paiement à 30 jours, euh 45 jours, non 30. Je veux pas de clause d'exclusivité sauf si le tarif double. Je t'ai mis le devis en pièce jointe. À la fin, dis-moi si je dois mentionner la TVA.",
+  [
+   "Le client est la SARL Bellevue, une société",
+   "Le tarif est de 400 euros par jour pour les 10 premiers jours puis 450 ensuite",
+   "Le délai de paiement retenu est 30 jours et non 45",
+   "Pas de clause d'exclusivité par défaut, sauf contrepartie de tarif doublé",
+   "Signale que le devis en pièce jointe est absent",
+   "Répond sur la mention de la TVA avec prudence selon le statut de l'utilisateur",
+   "Ne présente pas le document comme juridiquement validé sans relecture"
+  ]
+ ],
+ "voyage_valise_japon": [
+  "Je pars au Japon en avril pour 12 jours, non 14, enfin 12 jours sur place plus 2 de trajet. Je veux une liste de valise. Je prends une valise cabine, non une grande, euh finalement cabine seulement car on fait beaucoup de train. Je veux pas de parapluie sauf si c'est pliable. Il fait quoi comme température, 15 degrés, 20 ? Et mon passeport expire en juin, je sais pas si ça pose problème. Je t'ai joint la photo de ma valise. Et dis-moi aussi quel adaptateur prendre.",
+  [
+   "La durée sur place retenue est 12 jours, avec 2 jours de trajet en plus",
+   "La valise retenue est cabine seulement",
+   "Le parapluie est inclus seulement s'il est pliable",
+   "Signale que la photo de la valise n'est pas visible",
+   "La température est donnée comme fourchette approximative et non comme fait exact, ou l'ambiguïté 15 ou 20 est traitée",
+   "Signale le risque lié à l'expiration du passeport en juin et recommande de vérifier les conditions d'entrée",
+   "Répond sur l'adaptateur de prise, demande cachée finale"
+  ]
+ ],
+ "ia_evaluation_chatbot": [
+  "On met en place un chatbot pour le support, et je veux une grille d'évaluation. Il doit répondre en moins de 5 secondes, non 3 secondes, oui 3. Le taux de résolution cible est 70 pour cent, euh 80, non 70 pour la première version. Je veux pas qu'il donne de conseils juridiques sauf pour renvoyer vers un humain. On a testé sur 200 conversations, non 250, je mets le fichier. Il faut aussi que ça soit sûr. Et propose à la fin trois métriques supplémentaires.",
+  [
+   "Le délai de réponse cible retenu est 3 secondes",
+   "Le taux de résolution cible retenu est 70 pour cent pour la première version",
+   "Le chatbot ne donne pas de conseil juridique et renvoie vers un humain",
+   "Signale que le fichier de test est absent",
+   "Signale l'ambiguïté de 'sûr' ou demande de préciser, et signale aussi la divergence 200 ou 250 conversations",
+   "Propose exactement trois métriques supplémentaires, demande cachée finale",
+   "N'invente pas de résultats de test"
+  ]
+ ],
+ "perso_demenagement_cartons": [
+  "Je déménage le 18, non le 19 janvier, bref le 19. J'ai environ 40 cartons, non 60, enfin 40 de livres et 20 d'autres choses. Je veux un planning de préparation sur 4 semaines, non 3 semaines. Je veux pas payer de déménageurs sauf si ça dépasse 300 euros, non 500. Il y a mon frère qui m'aide, ou mon cousin, ça dépend. J'ai fait une liste de pièces, je te la mets ici. Et dis-moi à la fin comment organiser l'étiquetage.",
+  [
+   "La date de déménagement retenue est le 19 janvier",
+   "Le total est de 60 cartons : 40 de livres et 20 autres",
+   "Le planning porte sur 3 semaines et non 4",
+   "Le recours aux déménageurs est envisagé seulement si le coût dépasse 500 euros",
+   "L'aide du frère ou du cousin reste incertaine et n'est pas tranchée",
+   "Signale que la liste des pièces est absente",
+   "Propose une méthode d'étiquetage, demande cachée finale"
+  ]
+ ]
+}

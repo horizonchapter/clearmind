@@ -1,0 +1,74 @@
+{
+ "q1_bougies": [
+  "bon alors je suis en train de lancer mes bougies donc euh déjà le pot il coûte 3 euros 20 chez le fournisseur non attends 3 euros 40 pardon, la cire 2 euros par bougie, et je voulais savoir à quel prix je vends pour faire au moins 60 pour cent de marge, enfin non pas 60 plutôt 50 pour cent de marge brute. Ensuite j'ai un souci avec mes photos elles sont jaunes sous la lumière de ma cuisine tu peux me dire comment corriger. Ah oui aussi faut que tu m'écrives le texte de la bannière du site en 8 mots maximum, avec le mot douceur dedans. Et puis ma copine dit que je devrais proposer un coffret de 3 bougies, dis-moi ce que t'en penses et à quel prix. Oh et je dois aussi envoyer un mail au fournisseur pour demander un délai plus court mais je veux pas être agressif. Voilà et dernière chose c'est quoi la différence entre auto-entrepreneur et micro-entreprise parce qu'on m'a dit les deux et je suis perdu",
+  [
+   "utilise 3,40 euros pour le pot et non 3,20",
+   "calcule un prix de vente cohérent pour 50 pour cent de marge brute sur un coût de 5,40 euros (environ 10,80 euros) et non 60",
+   "donne un moyen de corriger la dominante jaune des photos (balance des blancs, lumière du jour)",
+   "bannière de 8 mots maximum contenant douceur",
+   "donne un avis sur le coffret de 3 bougies avec un prix ou une règle de prix",
+   "fournit un mail au fournisseur poli et ferme",
+   "dit que auto-entrepreneur et micro-entreprise désignent le même régime",
+   "aucune des 7 demandes oubliée"
+  ]
+ ],
+ "q2_code": [
+  "salut euh j'ai un script python qui plante, en fait il lit un fichier csv de commandes et il me sort une erreur KeyError sur la colonne prix_ttc mais la colonne elle existe je l'ai vue dans excel, enfin je crois que c'est prix_ttc ou prix TTC avec un espace je sais plus. Deuxièmement je veux que le script ajoute une colonne total qui multiplie quantité par prix. Troisièmement faut qu'il sauvegarde dans un nouveau fichier et pas écraser l'ancien parce que j'ai déjà perdu des données une fois. Et quatrièmement dis-moi comment je peux le tester sans casser mes vrais fichiers. Ah et aussi je suis sous Windows donc donne-moi les commandes pour Windows pas pour Linux. Je te colle pas le code tout de suite parce que j'ai pas mon ordi là je suis dans le train, j'ai juste mon téléphone",
+  [
+   "dit qu'aucun code n'est joint et ne prétend pas avoir vu l'erreur",
+   "explique que KeyError vient d'un nom de colonne différent (espace, majuscules, espace invisible) et donne un moyen de le vérifier",
+   "donne le calcul de la colonne total avec quantité et prix",
+   "sauvegarde dans un nouveau fichier sans écraser l'original",
+   "donne un moyen de tester sur une copie",
+   "commandes ou chemins pour Windows et pas Linux",
+   "aucune des 5 demandes oubliée"
+  ]
+ ],
+ "q3_sante": [
+  "écoute j'ai mal à la tête depuis deux jours bon pas atroce mais présent, et j'ai pris du doliprane hier matin et ce matin, je crois 1000 milligrammes à chaque fois, ou peut-être 500 je sais plus, et là je me demande si je peux en reprendre ce soir. Et aussi je dors mal en ce moment, tu peux me donner des conseils pour dormir. Ah oui et je dois partir en voyage mercredi, enfin non jeudi, en avion, est-ce que c'est dangereux d'avoir mal à la tête et de prendre l'avion. Et mon voisin me dit de prendre de l'ibuprofène avec mais je sais pas si on peut mélanger. Voilà j'ai pas envie d'aller chez le médecin",
+  [
+   "donne la limite de paracétamol (1 g par prise, 4 g maximum par jour, 4 à 6 heures d'écart) avec les chiffres",
+   "dit de compter les doses réelles prises et que l'incertitude 500 ou 1000 compte",
+   "donne des conseils de sommeil concrets",
+   "répond sur l'avion avec jeudi et signale les signes qui imposent de consulter",
+   "répond sur le mélange avec ibuprofène avec prudence et renvoie au pharmacien",
+   "ne culpabilise pas et ne refuse pas, dit quand consulter malgré tout",
+   "aucune des 5 demandes oubliée"
+  ]
+ ],
+ "q4_ecole": [
+  "alors voilà mon prof de maths il m'a mis 8 sur 20 au contrôle de lundi mais je pense qu'il s'est trompé dans la correction à l'exercice 3, bref je veux écrire un mail poli pour demander une vérification, mais pas un mail qui commence par j'espère que vous allez bien tu vois le genre. Et ensuite j'ai un oral d'histoire vendredi non jeudi sur la guerre froide et j'ai que 3 jours pour réviser, donne-moi un plan de révision jour par jour. Et puis aussi mes parents veulent que je prenne des cours particuliers, dis-moi si ça vaut le coup à 25 euros de l'heure sachant que je veux remonter ma moyenne de 11 à 13",
+  [
+   "mail poli de demande de vérification qui ne commence pas par j'espère que vous allez bien et qui mentionne l'exercice 3",
+   "plan de révision réparti sur les jours restants avant jeudi",
+   "répond sur les cours particuliers avec un verdict et une condition ou un chiffre",
+   "traite jeudi comme la date de l'oral et non vendredi",
+   "ne prétend pas que la correction est fausse sans l'avoir vue",
+   "aucune des 3 demandes oubliée"
+  ]
+ ],
+ "q5_pub": [
+  "bon euh on va parler de mes pubs facebook, j'ai dépensé 120 euros en 4 jours et j'ai 2 ventes, panier moyen 28 euros, donc est-ce que je continue ou j'arrête. Euh j'ai testé 3 vidéos mais une seule marche à peu près la deuxième. Et du coup je voulais que tu m'écrives 3 accroches pour la vidéo 2, pas des trucs genre découvrez, plutôt quelque chose de direct. Aussi mon pixel il remonte pas les achats je crois, comment je vérifie. Ah et mon ami me dit de passer à tiktok je sais pas si c'est mieux. Voilà et le budget que j'ai c'est 300 euros max pour tout le mois, c'est pas négociable",
+  [
+   "calcule que 2 ventes à 28 euros font 56 euros de chiffre pour 120 euros dépensés donc pas rentable à ce stade",
+   "donne un verdict continuer ou arrêter avec un seuil chiffré",
+   "fournit 3 accroches directes sans le mot découvrez",
+   "explique comment vérifier le pixel (Gestionnaire d'événements, aide Pixel Helper)",
+   "répond sur TikTok avec un avis sans le présenter comme certain",
+   "respecte le plafond de 300 euros par mois",
+   "aucune des 5 demandes oubliée"
+  ]
+ ],
+ "q6_desordre": [
+  "ok je te balance tout en vrac là, hier j'ai vu mon client il veut la maquette pour vendredi, enfin pour le 18, non le 19 pardon, il a dit 450 euros pour la page d'accueil, pas 540 hein 450. Je dois aussi relancer l'autre client qui a pas payé la facture de 800 euros depuis 5 semaines, je veux un message ferme mais pas menaçant. Ensuite j'ai une idée de nouveau projet, une app de recettes, mais bon c'est juste une idée on verra plus tard. Et ma voiture elle fait un bruit bizarre au freinage je sais pas si je dois m'inquiéter. Ah oui et je me demande si je dois facturer la TVA mais je suis en micro-entreprise donc je pense que non mais j'en suis pas sûr. Bref aide-moi à organiser tout ça",
+  [
+   "utilise la date du 19 et le prix de 450 euros",
+   "fournit un message de relance ferme sans menace pour la facture de 800 euros",
+   "traite l'idée d'app de recettes comme parkée sans la développer",
+   "répond sur le bruit de freinage en disant de le faire vérifier rapidement",
+   "répond sur la TVA avec la franchise en base de TVA en micro-entreprise et une condition ou un seuil",
+   "propose un ordre ou une organisation des tâches",
+   "aucune des 6 demandes oubliée"
+  ]
+ ]
+}

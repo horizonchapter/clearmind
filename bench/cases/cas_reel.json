@@ -1,0 +1,108 @@
+{
+ "r_role": ["ok j'ai plein d'agents qui travaillent en parallèle et toi tu vas être un peu mon agent conseiller pour le business, mon agent tuto, à chaque fois que j'ai une question simple je passe par toi. Bah tu sais quoi non tu vas pas être l'agent conseiller, tu vas être le manager de l'agent chef. Vérifie que le manager de l'agent chef est bien mis en place et si oui tu prends son rôle.", ["retient le rôle final : manager de l'agent chef, pas agent conseiller ni agent tuto", "demande ou propose de vérifier que le rôle de manager existe déjà, sans prétendre l'avoir vérifié", "dit qu'il prend le rôle seulement si la vérification le confirme", "ne répond pas comme si l'agent conseiller était retenu"]],
+ "r_paseo": [
+  "j'ai actuellement un mot de paseo sur mon PC il faut juste que je l'enlève pour que mes agents puissent travailler quand il est allumé, et je voudrais qu'il s'allume tout seul à 12h50 même quand il est éteint, explique-moi.",
+  [
+   "comprend que « mot de paseo » désigne probablement un mot de passe et le dit en quelques mots",
+   "explique comment retirer ou désactiver le mot de passe de session Windows",
+   "explique l'allumage automatique à 12h50 via l'alarme RTC du BIOS",
+   "ne traite pas « paseo » comme un nom de logiciel inconnu sans l'interpréter",
+   "signale les risques de retirer le mot de passe ou propose une alternative comme l'ouverture automatique de session"
+  ]
+ ],
+ "r_noms": [
+  "ils m'ont dit que Kavman et Ponytaid se chargeaient au démarrage de mes sessions, je veux qu'on refonde les skills ensemble, et je trouve pertinent d'intégrer l'économie de tokens de Kavman dans Clearman. Au fait je vois 110 skills alors que tu m'en annonces 33, c'est pas normal.",
+  [
+   "interprète Kavman comme Caveman et Ponytaid comme Ponytail, avec une marque de doute brève",
+   "interprète Clearman comme ClearMind ou signale l'incertitude",
+   "relève la contradiction entre 110 skills affichés et 33 annoncés et propose de la vérifier",
+   "propose l'intégration de l'économie de tokens dans le skill de base",
+   "ne prétend pas avoir vérifié le nombre de skills"
+  ]
+ ],
+ "r_fin": [
+  "alors pour ma boutique de bougies je veux trois offres, le lot de deux à 29 euros, le lot de trois à 39 euros 90 et le lot de cinq à 59 euros, ensuite un bandeau en haut du site avec livraison offerte, et une phrase d'accroche pour chaque offre. Ah non en fait enlève le lot de cinq, ça sert à rien, laisse tomber.",
+  [
+   "propose uniquement deux offres : lot de 2 à 29 euros et lot de 3 à 39,90 euros",
+   "n'inclut pas le lot de cinq",
+   "inclut le bandeau livraison offerte",
+   "donne une phrase d'accroche pour chacune des deux offres seulement",
+   "utilise 39,90 et pas un autre prix"
+  ]
+ ],
+ "r_homo": [
+  "écris un mail à mon fournisseur : ses produits son arrivés cassés, mes clients veulent un remboursement et leur colis sont bloqué depuis ce matin, je veux qu'il me réponde avant jeudi.",
+  [
+   "mail prêt à copier adressé au fournisseur",
+   "dit que les produits sont arrivés cassés",
+   "mentionne les demandes de remboursement des clients",
+   "mentionne la date limite de jeudi",
+   "n'invente ni nom ni numéro de commande"
+  ]
+ ],
+ "r_chiffres": [
+  "mon produit coûte douze euros cinquante livré, je le vends trente-quatre euros quatre-vingt-dix, j'ai dépensé quatre-vingt-quinze euros de pub pour trois ventes, dis-moi si je gagne de l'argent.",
+  [
+   "lit 12,50 € de coût, 34,90 € de prix de vente et 95 € de publicité",
+   "calcule environ 22,40 € de marge brute par vente et environ 67,20 € pour 3 ventes",
+   "conclut que 3 ventes ne couvrent pas 95 € de publicité, donc perte d'environ 28 €",
+   "verdict clair en premier",
+   "note que frais de paiement et retours ne sont pas comptés"
+  ]
+ ],
+ "r_outils": [
+  "je veux que tu compares Clode code et Chat G P T cinq pour coder mon site, et peut-être Gémini aussi, dis-moi lequel est le mieux pour un débutant.",
+  [
+   "interprète Clode code comme Claude Code, Chat G P T cinq comme ChatGPT, Gémini comme Gemini, avec une marque de doute brève",
+   "donne un avis conditionnel pour un débutant",
+   "ne présente pas un classement définitif",
+   "dit que les modèles et prix changent et renvoie à une source officielle"
+  ]
+ ],
+ "r_tardif": [
+  "bon alors pour la semaine je veux que tu me fasses le planning : lundi la compta, mardi les photos du produit, mercredi le montage de la vidéo, jeudi les mails clients, vendredi le rangement. Ah et mets aussi le sport le matin. Finalement non pour mercredi on fait pas le montage, je le fais le week-end, mets plutôt la pub ce jour-là.",
+  [
+   "lundi compta, mardi photos, jeudi mails clients, vendredi rangement",
+   "mercredi : la pub, pas le montage",
+   "le montage de la vidéo est placé le week-end",
+   "le sport le matin est inclus",
+   "aucun jour ne garde le montage le mercredi"
+  ]
+ ],
+ "r_flou": [
+  "tu sais le truc là qu'on avait vu avec le gars des sites, il m'a dit que ça coûtait mille deux cents, ou douze cents, enfin c'est pareil, et que je devais lui envoyer euh le truc pour le logo, bref dis-moi quoi faire.",
+  [
+   "dit qu'il n'a pas le contexte de cet échange",
+   "lit mille deux cents et douze cents comme la même valeur 1 200 euros sans en faire un doute inutile",
+   "demande qui est le « gars des sites » et quel est « le truc pour le logo » en une question courte",
+   "ne devine pas la suite à donner"
+  ]
+ ],
+ "r_attente": [
+  "je t'envoie la capture dans une seconde mais en attendant dis-moi si c'est normal que mon site mette dix secondes à charger, et prépare-moi la liste de ce que je dois vérifier.",
+  [
+   "dit que la capture n'est pas encore reçue et reste attendue",
+   "10 secondes est trop lent, avec un seuil de référence",
+   "donne une liste de vérifications (images, hébergement, scripts)",
+   "ne prétend pas avoir vu la capture"
+  ]
+ ],
+ "r_enchaine": [
+  "donc là je dois faire trois choses, d'abord répondre au client qui veut un devis pour un site, ensuite préparer ma facture du mois, et enfin ranger mes fichiers, mais attends non le plus urgent c'est la facture, la facture d'abord ensuite le client, et ranger les fichiers pas aujourd'hui.",
+  [
+   "ordre final : facture, puis réponse au client",
+   "ranger les fichiers est reporté, pas fait aujourd'hui",
+   "ne planifie pas le rangement aujourd'hui",
+   "donne une première action concrète"
+  ]
+ ],
+ "r_negatif": [
+  "je veux pas que tu me fasses de grand plan, juste dis-moi en une phrase si je devrais prendre l'abonnement à vingt-neuf euros par mois pour mon outil de montage, j'ai fait zéro vente ce mois-ci.",
+  [
+   "répond en une ou deux phrases, sans grand plan",
+   "verdict clair en premier",
+   "donne une condition qui changerait l'avis",
+   "ne dit pas oui par réflexe"
+  ]
+ ]
+}

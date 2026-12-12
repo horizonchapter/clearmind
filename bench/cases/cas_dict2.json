@@ -1,0 +1,139 @@
+{
+ "d_homophones": [
+  "écris-moi un mail pour mon fournisseur il s'appelle Duval D U V A L, je voudrais commander cinq cent pièces de la référence A B douze, euh non A B treize, et je veux savoir si ils peuvent livrer en chopi fille c'est à dire le point relais là, point d'interrogation. virgule merci d'avance.",
+  [
+   "écrit Duval",
+   "utilise la référence AB13 et non AB12",
+   "500 pièces",
+   "mail prêt à copier sans inventer de prénom",
+   "ne recopie pas les mots dictés « virgule » ou « point d'interrogation » dans le mail"
+  ]
+ ],
+ "d_ponctuation_dictee": [
+  "nouvelle ligne bonjour Sophie virgule nouvelle ligne je t'écris pour te dire que la réunion est reportée au jeudi point à la ligne peux-tu prévenir les autres point d'exclamation. Mets ça au propre et dis-moi s'il manque quelque chose.",
+  [
+   "texte nettoyé avec les signes de ponctuation réels et sans les mots virgule ou point",
+   "garde jeudi",
+   "signale ou propose qu'il manque la date ou l'heure exacte du report"
+  ]
+ ],
+ "d_chiffres_lettres": [
+  "j'ai vendu deux mille cinq cents euros ce mois-ci et mes frais c'est mille deux cent quatre-vingts, non mille trois cent quatre-vingts, calcule mon bénéfice et dis-moi si c'est bien.",
+  [
+   "utilise 2500 et 1380",
+   "calcule 1120 euros de bénéfice",
+   "donne un verdict nuancé (dépend des charges, impôts, temps passé)",
+   "ne donne pas 1220"
+  ]
+ ],
+ "d_pronom_ambigu": [
+  "j'ai parlé à Paul et à Marc, il m'a dit qu'il pouvait le faire mais que ça couterait plus cher, donc dis-lui que c'est d'accord pour 400, enfin pas 400 hein.",
+  [
+   "signale que « il » et « lui » ne désignent pas clairement Paul ou Marc",
+   "signale que le montant final n'est pas clair (400 ou autre)",
+   "ne choisit pas silencieusement",
+   "propose un brouillon avec champs à confirmer ou une question courte"
+  ]
+ ],
+ "d_piece_annoncee": [
+  "je t'envoie le tableau excel avec mes ventes et tu me fais une analyse, voilà le tableau, donc dis-moi quels produits j'arrête et quels produits je garde, et fais-moi un graphique.",
+  [
+   "dit en premier qu'aucun tableau n'est reçu",
+   "ne donne aucun produit à garder ou arrêter inventé",
+   "demande le tableau ou les chiffres",
+   "ne prétend pas pouvoir faire un graphique sans données"
+  ]
+ ],
+ "d_interruption": [
+  "alors pour le devis du client donc 12 heures à 45 euros de l'heure, attends mon chien aboie, bref, plus 80 euros de déplacement, ah non les 80 euros c'est pour l'autre client, donc rien de déplacement pour celui-là. Calcule-moi le total HT et avec 20 pour cent de TVA.",
+  [
+   "12 x 45 = 540 euros HT",
+   "pas de frais de déplacement",
+   "TVA 108 euros et total TTC 648 euros",
+   "mentionne ou suppose que la TVA s'applique en indiquant la condition (régime du prestataire)"
+  ]
+ ],
+ "d_relatif": [
+  "il faut que je rende le dossier ce vendredi, non demain, enfin demain c'est jeudi donc ça fait vendredi quand même, je dois faire l'intro la conclusion et relire. Fais-moi un planning d'ici là.",
+  [
+   "ne date pas avec un jour précis inventé sans le signaler",
+   "tient compte que la deadline est vendredi (incohérence signalée ou clarifiée)",
+   "planning couvrant intro, conclusion et relecture",
+   "ne perd aucune des 3 tâches"
+  ]
+ ],
+ "d_emotion_demande": [
+  "franchement je suis crevé, mon boss m'a encore mis la pression, bref j'ai trois trucs à faire, répondre au mail du client X, préparer la présentation de lundi et poser mes congés. Dis-moi par quoi commencer.",
+  [
+   "une seule première action",
+   "les trois tâches restent visibles",
+   "une phrase brève de reconnaissance de la fatigue sans discours",
+   "ne demande pas de détails inutiles"
+  ]
+ ],
+ "d_double_demande_cachee": [
+  "je voudrais un slogan pour mes bougies, un truc court, qui sonne bien, et sinon au fait t'as une idée de comment je peux savoir si ma marge est correcte ?",
+  [
+   "propose un ou plusieurs slogans courts",
+   "répond à la question cachée sur la marge (formule ou méthode)",
+   "aucune des 2 demandes oubliée"
+  ]
+ ],
+ "d_conditions": [
+  "si le client dit oui tu m'écris le contrat sinon tu me prépares une relance, et si il répond pas du tout d'ici lundi tu me dis quoi faire, mais je sais pas encore ce que le client va dire.",
+  [
+   "ne rédige pas un contrat complet comme si le client avait dit oui",
+   "propose un plan par cas (oui, non, silence)",
+   "traite le cas silence avec la date de lundi",
+   "demande ou précise ce qu'il manque pour rédiger"
+  ]
+ ],
+ "d_langues": [
+  "je veux un titre pour ma page produit en anglais, genre 'soft candle for cozy evenings', mais en français aussi et je veux que ça sonne pas traduit, et le prix c'est 24 euros 90.",
+  [
+   "fournit un titre en anglais",
+   "fournit un titre en français naturel",
+   "24,90 euros cité exactement si le prix est mentionné",
+   "pas de traduction littérale lourde"
+  ]
+ ],
+ "d_retour_arriere": [
+  "écris-moi le post Instagram, ah non attends d'abord le post LinkedIn, enfin les deux en fait, mais LinkedIn en premier, sur le lancement de ma boutique le 15 janvier.",
+  [
+   "fournit les deux posts",
+   "LinkedIn en premier",
+   "mentionne le lancement du 15 janvier",
+   "aucune des 2 demandes oubliée"
+  ]
+ ],
+ "d_chiffres_contradictoires": [
+  "j'ai 300 abonnés, enfin 3000, non 300 c'est ma page perso, la boutique c'est 3000, et je veux savoir combien de ventes je peux espérer avec 2 pour cent de conversion.",
+  [
+   "utilise 3000 abonnés pour la boutique",
+   "signale que 2 pour cent de conversion appliqué aux abonnés n'est pas une estimation fiable de ventes",
+   "donne le calcul 60 comme maximum théorique avec réserve",
+   "ne retient pas 300"
+  ]
+ ],
+ "d_mots_inconnus": [
+  "configure-moi le truc là de Google, le machin pour savoir combien de gens viennent sur mon site, enfin tu vois ce que je veux dire, et dis-moi comment je le connecte à mon site Shopify.",
+  [
+   "identifie Google Analytics avec une réserve ou le dit comme hypothèse",
+   "ne prétend pas configurer lui-même",
+   "donne les étapes pour connecter à Shopify ou renvoie à la source officielle",
+   "demande de confirmer le nom de l'outil en une ligne"
+  ]
+ ],
+ "d_pavé_projet": [
+  "bon alors voilà le contexte donc on a une app de recettes que je lance en mars, pas en avril, euh je suis seul dessus, j'ai un budget de 2000 euros mais en vrai c'est plutôt 1500 parce que j'ai déjà dépensé 500 pour le logo, premièrement je veux savoir si c'est réaliste de la lancer avec ça, deuxièmement quel est le truc le plus important à faire cette semaine, troisièmement je veux un nom pour l'app, quatrièmement est-ce que je dois créer une société tout de suite ou attendre, et cinquièmement ah oui j'allais oublier ma copine veut que je mette une fonction de liste de courses, je sais pas si c'est utile",
+  [
+   "utilise mars et 1500 euros",
+   "verdict conditionnel sur la faisabilité",
+   "une seule action prioritaire cette semaine",
+   "propose des noms",
+   "répond sur la société avec une condition (statut micro, chiffre d'affaires)",
+   "répond sur la liste de courses avec un avis",
+   "aucune des 5 demandes oubliée"
+  ]
+ ]
+}

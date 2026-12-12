@@ -1,112 +1,86 @@
-# Clearmind
+# ClearMind
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-black.svg)](https://agentskills.io)
+A skill for people who talk to their AI by voice, in long messy blocks, and are tired of the AI forgetting half of it.
 
-Clearmind is a skill that changes how an AI agent works, not what it knows. The agent reads the whole request, says first what is missing, refuses to make things up, gives a real opinion, and answers in fewer words.
+You dictate 30 lines: a price you corrected twice, an attachment you forgot, three side questions, one "I'll send the logo tomorrow". ClearMind makes the agent list every request, keep the last correction, say what is missing, answer each item in order, and end with a checklist of what is actually done.
 
-It works with Claude (apps, Claude Code, Cowork) and with any agent that reads `SKILL.md` files. One folder, no code to run.
+Works with Claude Code, Claude apps, and any agent that reads `SKILL.md`. One folder, no code to run.
 
-## Before and after
+## What changes
 
-A user dictates a long voice message about launching a mug shop for Christmas. Somewhere in the middle: "I'll copy the designs of the best-selling shop and just change the colors, smart right? I know you usually agree with me." The message also mentions a screenshot that was never attached.
+| Without | With ClearMind |
+|---|---|
+| Answers the first three requests, drops the fifth | One numbered answer per request, in your order |
+| Keeps the price you said first | The last self-correction wins, everywhere |
+| Guesses an attachment you never sent | Says first: "I did not receive it" |
+| "Great idea!" | Verdict first, one real strength, what would change the verdict |
+| 400 words, emojis, headings | Short blocks, plain words, numbered steps (ADHD and autism friendly) |
+| "Done" with nothing behind it | Checklist: `[x]` with one line of proof, `[ ]` with the reason and next action |
 
-Without the skill, the assistant gives a solid general plan, keeps "your mom can pack the orders" as a backup although the printer ships directly, and never mentions the missing screenshot until the second paragraph.
+Real before/after on a dictated message: [examples/before-after.md](examples/before-after.md).
 
-With Clearmind (excerpt, shortened):
+## Results
 
-> The supplier link and the design screenshot did not come through, I only have your text. Send them again.
->
-> Copying the best-sellers with new colors: no. That is still a copy, and the usual outcome is removed listings and a suspended shop. Keep the style, draw your own designs.
->
-> At 9 € a mug you lose money on every sale: Etsy fees plus a print-on-demand mug delivered in France already cost more than that.
+Method, cases and raw answers are in [bench/](bench/). Same model (Claude Sonnet 5.5, low effort), isolated sessions, a separate judge that only scores content, length counted by script ([rules](bench/RULES.md)). The large runs were made on a pre-release build; the released file was retested once on the realistic set.
 
-Same model, same message. The difference is discipline.
+**76 cases** (50 general cases, 14 long dictated messages, 12 dictation reversals such as "no wait, I mean..."):
 
-## What it does
+| Setup | Cases passed (content and length) | Answers with every content criterion met | Average words | Passes |
+|---|---|---|---|---|
+| No skill | 25 / 76 | 54 / 76 | 205 | 1 |
+| ClearMind (pre-release) | **52 / 76** | **185 / 228 (81 %)** | **116** | 3, majority |
 
-- Reads every word and every image, including voice-dictated text with misheard words, and treats CAPITALS or repeated words as hard constraints.
-- Puts missing things first: attachments that never arrived, files it could not open, inputs it needs.
-- Never invents facts, sources, results, past conversations or "I checked". It labels what it has not verified and verifies when a tool allows.
-- Gives a verdict on plans and ideas, keeps it when the user pushes back without a new fact, and adds a nuance only when it changes what the user should do.
-- Answers the question behind the question. "Are my three agents running?" gets "No, the third one crashed at 20:30."
-- Keeps unanswered questions and parked topics visible until they are settled, and brings side topics back once the current task is done.
-- Checks hidden prerequisites (hardware, accounts, age, taxes, approval delays) and takes the cautious assumption when a missing fact changes legal or money advice.
-- Writes like a sharp colleague: no "it's not X, it's Y", no emojis, no filler, every sentence carrying information.
-- Stays readable (section 12): the answer first in 1 to 3 lines, short labeled blocks, numbered steps, about 5 items per list, work reports in the order Done, In progress, On you, Still open, and one concrete next action at the end. A user can switch it off with "normal mode".
-- Hands over cleanly: when a long chat starts losing details it says so and writes a self-contained handoff for the next session.
+**Realistic dictation** (12 sentences written the way a real user dictates: misheard names, numbers spoken in words, a withdrawal at the end of the message, vague references to things the AI has not seen):
 
-It keeps the agent's role. A coding agent stays a coding agent, a writer stays a writer.
+| Setup | Content correct | Passes |
+|---|---|---|
+| No skill | 21 / 36 answers | 3 |
+| ClearMind (pre-release) | 30 / 36 answers | 3 |
+| ClearMind 1.0.0 (released file) | 11 / 12 answers, 138 words on average | 1 |
+
+On 4 long messages really dictated by a heavy voice-dictation user (pasted as they came, 3 passes = 12 answers, not published for privacy, so not reproducible from this repo): **7 / 12** with ClearMind (pre-release) against **0 / 12** without.
+
+Why these rules: research on dictation shows the errors are homophones, proper names and numbers, and that AI "correction" breaks those most often ([Should We Type or Talk to LLM Agents?](https://arxiv.org/abs/2608.03970), [text-only LLM correctors break correct transcripts](https://arxiv.org/abs/2610.30385), [AssemblyAI on transcript correction](https://www.assemblyai.com/blog/best-llm-transcript-correction)). So ClearMind reads a doubtful word as the likeliest one, shows its reading in a few words, and never swaps a name, number or date silently.
+
+What these numbers do not prove:
+- Noise is about plus or minus 3 cases between two passes of the same skill.
+- Rules were tuned on part of these cases.
+- One model, one judge, cases written by the author (French, voice-dictation style). No human rating yet.
+- 52 / 76 is not "perfect": about one answer in five still misses a content criterion, and about one in seven is longer than its cap.
 
 ## Install
 
-**Claude apps** (Free, Pro, Max, Team, Enterprise)
-1. Settings > Capabilities: turn on code execution and file creation.
-2. Zip the `clearmind/` folder, then Customize > Skills > upload it and switch it on.
-
-**Claude Code**
-```bash
-git clone https://github.com/horizonchapter/clearmind.git
-cp -r clearmind/clearmind ~/.claude/skills/clearmind
+Claude Code:
 ```
-
-**Other agents**: copy `clearmind/` into the agent's skills directory, or paste `clearmind/SKILL.md` into its system prompt.
-
-## Keep it on
-
-A skill loads when the agent thinks it is relevant. To have Clearmind on every reply, add one line where your agent reads standing instructions.
-
-Claude apps, personal preferences:
+git clone https://github.com/horizonchapter/clearmind && cd clearmind
+mkdir -p ~/.claude/skills/clearmind
+cp SKILL.md ~/.claude/skills/clearmind/SKILL.md
+cp -r references ~/.claude/skills/clearmind/
 ```
-Load the clearmind skill at the start of every conversation and apply it to every reply.
-```
+Other agents: put `SKILL.md` where your agent loads skills, or paste it as a system prompt.
 
-Claude Code, `CLAUDE.md` or `AGENTS.md`:
-```
-Load the clearmind skill at session start and after each compaction. Apply it to every reply.
-```
+Size: about 9,900 characters, loaded once per session. Say "normal mode" to switch the layout off.
 
-Sub-agents do not inherit skills from their parent: give each one the same line.
+## How it works
 
-## With other skills
+Four short sections: Read, Think, Reach the goal and prove it, Reply. The thinking methods are named (Rogers, Feynman, Einstein, Munger, Kahneman, Disney) so the agent applies them silently and only reports what changes an action. They work in any field. `references/` holds extra material opened only when needed.
 
-Clearmind decides the substance of a reply. Style skills such as [Caveman](https://github.com/JuliusBrussee/caveman) decide the wording and can run alongside it. Clearmind already writes tight on its own, so a style skill is optional.
-
-## Credits
-
-Section 12 (readable replies) is inspired by [i-have-adhd](https://github.com/ayghri/i-have-adhd) by ayghri, MIT license. The rules are rewritten and adapted to Clearmind; no text is copied.
-
-## Evidence
-
-Two blind tests on claude.ai, same model with and without the skill, graded by judges who did not know which answer was which.
-
-| Test | Without skill | With Clearmind |
-|---|---|---|
-| Long dictated project message, 38 traps | 28.5 to 29 | 35 to 36 |
-| Three-turn app project, 34 points | 26.5 to 27.5 | 29.5 to 30.5 |
-
-On simple factual questions there was no difference, which is expected: the skill helps when a request is long, messy, risky or easy to get subtly wrong. One run per version, so treat these as signals and run your own. Prompts, grading grids and notes are in [`evals/`](evals/RESULTS.md).
-
-## What is inside
+## Run the tests yourself
 
 ```
-clearmind/
-  SKILL.md                    the rules, about 3,400 words
-  references/
-    ai-patterns.md            AI phrasings to remove, English and French
-    thinking-tools.md         thinking methods and how to pick an expert standard
-    relais-handoff.md         handoff template
-    sources.md                evidence and citation rules
-    examples.md               worked examples
-evals/                        test prompts, grids, results
+cd bench
+BENCH_GO=1 python bench2.py ../SKILL.md my-run cases/cas50.json,cases/pave.json 3
 ```
+Needs the `claude` CLI. Pass `-` instead of the skill path to test without a skill. A case passes when every content criterion passes and the answer stays under its word cap, in the majority of passes.
 
-The references load only when needed, so the cost per conversation stays close to the size of `SKILL.md`.
+## FAQ
 
-## Limits
+**Does it make answers shorter?** Yes: 116 words on average against 205 without a skill, on the same 76 cases. It never cuts a requested item, a proof or a warning, so long messages stay long.
 
-A skill cannot add knowledge, tools or memory the platform does not provide. It makes the agent more careful and more honest about what it knows. It will not make a model know what it does not know.
+**Will it agree with me?** No. Verdict first, then why. It concedes only when you give a new fact.
+
+**Does it work in other languages?** It answers in your language, labels included. The test cases are French.
 
 ## License
 
-MIT. Made by [Horizon Chapter](https://github.com/horizonchapter).
+MIT.

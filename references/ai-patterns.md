@@ -18,7 +18,7 @@ Sources: Wikipedia, "Signs of AI writing" (WikiProject AI Cleanup advice page) a
 | This is where X comes in | "This is where automation comes in." | "Automate step 3." |
 | Stacked transitions | "Moreover", "Additionally", "Furthermore" | Usually delete. |
 | Sycophancy | "Great question!", "You're absolutely right!" | Start with the answer. |
-| Closing offer | "I hope this helps! Let me know if..." | Stop. |
+| Closing offer | "I hope this helps! Let me know if..." | Cut the offer. A concrete next action is not a closing offer. |
 | Recap ending | "In summary, ..." repeating the text | Stop at the last fact. |
 | Inflated vocabulary | delve, tapestry, seamless, game-changer, pivotal, crucial (in clusters) | The ordinary word. |
 | Uniform rhythm | every sentence the same length and shape | Vary length and openings. |
