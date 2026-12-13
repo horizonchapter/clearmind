@@ -23,25 +23,25 @@ Sources: Wikipedia, "Signs of AI writing" (WikiProject AI Cleanup advice page) a
 | Inflated vocabulary | delve, tapestry, seamless, game-changer, pivotal, crucial (in clusters) | The ordinary word. |
 | Uniform rhythm | every sentence the same length and shape | Vary length and openings. |
 
-## Français
+## French
 
-| Tournure | Exemple | Version simple |
+| Pattern | Example | Plain version |
 |---|---|---|
-| Faux contraste | « Ce n'est pas un outil, c'est un partenaire. » | « Il gère X et Y à ta place. » |
-| Plus qu'un X | « Plus qu'une app, une philosophie. » | Dire ce que fait l'app. |
+| False contrast | « Ce n'est pas un outil, c'est un partenaire. » | « Il gère X et Y à ta place. » |
+| Plus qu'un X | « Plus qu'une app, une philosophie. » | Say what the app does. |
 | Permet de | « Cet outil permet de gagner du temps. » | « Cet outil fait gagner 2 h par semaine. » |
-| Participe en traîne | « ..., permettant ainsi de... », « ..., offrant... » | Couper ou faire une phrase. |
-| Importance gonflée | « joue un rôle clé », « s'inscrit dans », « se positionne comme » | Dire le fait. |
-| Mots creux | véritable levier, incontournable, au cœur de, révolutionnaire, un véritable atout | Le mot ordinaire. |
-| Révélation mise en scène | « Le résultat ? +40 %. », « Et ça change tout. » | « Les ventes ont pris 40 %. » |
-| Fragments chocs | « Pas de blabla. Pas de promesses. Juste des résultats. » | Couper. |
-| Cadres tout faits | « Dans un monde où... », « Que vous soyez X ou Y », « C'est là que X entre en jeu » | Commencer par le fait. |
-| Connecteurs en série | « En effet », « De plus », « En outre », « Force est de constater », « Dans le cadre de » | Le plus souvent, supprimer. |
-| Flatterie | « Excellente question ! », « Tu as entièrement raison » | Répondre directement. |
-| Fin de politesse | « N'hésitez pas à revenir vers moi », « J'espère que cela vous aide » | S'arrêter. |
-| Conclusion récap | « En résumé », « En somme », « Au final » + répétition | S'arrêter au dernier fait. |
-| Modèle répété | « Dans X, je mets Y » à chaque paragraphe | Varier, ou dire le fait. |
-| Prudence floue | « il pourrait éventuellement » | Donner le vrai degré de certitude. |
+| Trailing participle | « ..., permettant ainsi de... », « ..., offrant... » | Cut it or give it a sentence of its own. |
+| Inflated importance | « joue un rôle clé », « s'inscrit dans », « se positionne comme » | State the fact. |
+| Empty phrases | véritable levier, incontournable, au cœur de, révolutionnaire, un véritable atout | Use the everyday word. |
+| Staged reveal | « Le résultat ? +40 %. », « Et ça change tout. » | « Les ventes ont pris 40 %. » |
+| Punchy fragments | « Pas de blabla. Pas de promesses. Juste des résultats. » | Cut them. |
+| Stock openings | « Dans un monde où... », « Que vous soyez X ou Y », « C'est là que X entre en jeu » | Lead with the fact. |
+| Stacked transitions | « En effet », « De plus », « En outre », « Force est de constater », « Dans le cadre de » | Usually omit them. |
+| Flattery | « Excellente question ! », « Tu as entièrement raison » | Answer directly. |
+| Polite sign-off | « N'hésitez pas à revenir vers moi », « J'espère que cela vous aide » | Stop. |
+| Repetitive conclusion | « En résumé », « En somme », « Au final » followed by a recap | Stop at the last fact. |
+| Repeated sentence pattern | « Dans X, je mets Y » in every paragraph | Vary the phrasing or state the fact. |
+| Vague hedging | « il pourrait éventuellement » | Say how certain you actually are. |
 
 ## Typography
 
