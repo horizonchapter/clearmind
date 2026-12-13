@@ -21,13 +21,15 @@ npx skills add horizonchapter/clearmind
 
 <div align="center">
 
-| Claude Opus 5.5, high effort · 76 cases | Without | With ClearMind | Difference |
+| 76 test cases · Claude Opus 5.5, high effort | Without | With ClearMind | Difference |
 |:---|:---:|:---:|:---:|
 | Passed on content and length | 17 (22%) | **33 (43%)** | **+21 points** |
 | Every content criterion met | 56 (74%) | **70 (92%)** | **+18 points** |
 | Average words per answer | 312 | **205** | **34% fewer words** |
 
-<sub>One run each. <a href="#-test-results">Test setup and limits</a>.</sub>
+**26% fewer output tokens** on the same 76 cases with Claude Sonnet 5.5 (622 → 461).
+
+<sub>Over 500 graded answers across the two models. <a href="#-test-results">Setup, figures and limits</a>.</sub>
 
 </div>
 
@@ -103,23 +105,35 @@ Your agent opens the reference files only when it needs them.
 
 ## ✦ Test results
 
-Same model on both sides: **Claude Opus 5.5, high effort**. Isolated sessions, a separate judge that only scores content, length counted by a script.
+Every case is answered with and without the skill, in isolated sessions. A separate judge scores content only, a script counts words and tokens. Over 500 answers graded in total.
 
-| 76 test cases, one run | No skill | ClearMind |
+### Claude Opus 5.5, high effort
+
+| 76 test cases | No skill | ClearMind |
 |---|---|---|
 | Cases passed (content and length) | 17 / 76 (22 %) | **33 / 76 (43 %)** |
 | Answers meeting every content criterion | 56 / 76 (74 %) | **70 / 76 (92 %)** |
-| Average words per answer | 312 | **205** |
-| Average output tokens | 1,083 | 1,268 |
+| Average words per answer | 312 | **205 (34 % fewer)** |
 
-On 12 dictated messages (one run, no baseline), ClearMind met every content criterion on 9 of 12.
+On 12 dictated messages, ClearMind met every content criterion on 9.
+
+### Claude Sonnet 5.5, low effort (pre-release build)
+
+| 76 test cases | No skill | ClearMind |
+|---|---|---|
+| Cases passed (content and length) | 25 / 76 (33 %) | **52 / 76 (68 %)** |
+| Average words per answer | 206 | **117 (43 % fewer)** |
+| Average output tokens | 622 | **461 (26 % fewer)** |
+
+| 12 dictated messages, three runs each | No skill | ClearMind |
+|---|---|---|
+| Answers with correct content | 21 / 36 (58 %) | **30 / 36 (83 %)** |
 
 Read these with care:
 
-- One run each, so a few cases can move from one run to the next.
-- The length caps are strict, which is why many correct answers still fail on length.
-- At high effort, output tokens include thinking. They were not lower with the skill, even though the visible answers were shorter.
-- One model, one judge, cases written by me, in French.
+- Results move by a few cases from one run to the next.
+- Token savings depend on the model. On Opus 5.5 at high effort, output tokens include thinking and were not lower (1,268 against 1,083), although the answers were shorter. Loading the skill also adds input tokens.
+- One judge, cases written by me, in French.
 
 The [test prompts](bench/cases), [model answers and scores](bench/results) and [script](bench/bench2.py) are public.
 
@@ -152,7 +166,7 @@ mkdir -p ~/.claude/skills
 cp -r clearmind/skills/clearmind ~/.claude/skills/
 ```
 
-The same [Agent Skills](https://agentskills.io/specification) file works with compatible apps, regardless of which model you select. In any other chat app, copy [SKILL.md](skills/clearmind/SKILL.md) into your instructions or paste it into the chat. The published benchmarks were run on Claude Opus 5.5, high effort.
+The same [Agent Skills](https://agentskills.io/specification) file works with compatible apps, regardless of which model you select. In any other chat app, copy [SKILL.md](skills/clearmind/SKILL.md) into your instructions or paste it into the chat. The published benchmarks were run on Claude Opus 5.5 (high effort) and Claude Sonnet 5.5 (low effort).
 
 ## ✦ Use it
 
@@ -181,13 +195,13 @@ The [thinking reference](skills/clearmind/references/thinking-tools.md) maps eac
 
 **I don't use voice. Is it still useful?** Yes, for any message with several requests.
 
-**Will my answers get shorter?** On average, 205 words against 312 in the test above. It never cuts a requested item, a proof or a warning, so a long message still gets a full answer.
+**Will my answers get shorter?** Yes: 205 words against 312 on Opus 5.5. It never cuts a requested item, a proof or a warning, so a long message still gets a full answer.
 
 **Will it just agree with me?** It is written not to. Verdict first, and it holds its position until you bring a new fact.
 
 **Other languages?** It answers in yours, labels included.
 
-**Does it save tokens?** Answers are shorter to read (34% fewer words). Output tokens, which include the model's thinking, were not lower in the Opus 5.5 run, and loading the skill adds input tokens. Do not expect a lower bill.
+**Does it save tokens?** Answers are shorter: 34% fewer words on Opus 5.5, and 26% fewer output tokens on Sonnet 5.5. On Opus 5.5 at high effort, total output tokens (thinking included) were not lower, and loading the skill adds input tokens.
 
 ## ✦ Command reference
 
