@@ -3,10 +3,10 @@
   "version": "1.0.2",
   "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies.",
   "author": {
-    "name": "Horizon Chapter",
-    "url": "https://github.com/horizonchapter"
+    "name": "rest.",
+    "url": "https://github.com/restdot"
   },
-  "repository": "https://github.com/horizonchapter/clearmind",
+  "repository": "https://github.com/restdot/clearmind",
   "icon": "./assets/clearmind-waveform-icon.png",
   "license": "MIT"
 }

@@ -5,7 +5,7 @@
 <p align="center">A model-independent skill for voice dictation. Speak naturally and get a shorter, structured answer that keeps your requests, corrections and next steps.</p>
 
 <p align="center">
-  <a href="https://github.com/horizonchapter/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/horizonchapter/clearmind?style=flat-square&labelColor=151515&color=A67C38&label=release" alt="Release"></a>
+  <a href="https://github.com/restdot/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/restdot/clearmind?style=flat-square&labelColor=151515&color=A67C38&label=release" alt="Release"></a>
   <a href="bench/"><img src="https://img.shields.io/badge/tested-76%20cases-A67C38?style=flat-square&labelColor=151515" alt="Tested on 76 cases"></a>
   <img src="https://img.shields.io/badge/runs%20code-none-A67C38?style=flat-square&labelColor=151515" alt="The skill runs no code">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-666666?style=flat-square&labelColor=151515" alt="MIT license"></a>
@@ -16,7 +16,7 @@
 </p>
 
 ```bash
-npx skills add horizonchapter/clearmind
+npx skills add restdot/clearmind
 ```
 
 <div align="center">
@@ -142,7 +142,7 @@ The [test prompts](bench/cases), [model answers and scores](bench/results) and [
 ### Any app that supports Agent Skills
 
 ```bash
-npx skills add horizonchapter/clearmind
+npx skills add restdot/clearmind
 ```
 
 ### Claude Code · Plugin
@@ -150,18 +150,18 @@ npx skills add horizonchapter/clearmind
 ![Claude Code plugin](https://img.shields.io/badge/Install-Claude_Code_plugin-A67C38?style=flat-square&labelColor=151515)
 
 ```
-/plugin marketplace add horizonchapter/clearmind
+/plugin marketplace add restdot/clearmind
 /plugin install clearmind@clearmind
 ```
 
 ### Claude.ai · Web and desktop
 
-Download `clearmind.zip` from the [latest release](https://github.com/horizonchapter/clearmind/releases/latest) and upload it in your skills settings.
+Download `clearmind.zip` from the [latest release](https://github.com/restdot/clearmind/releases/latest) and upload it in your skills settings.
 
 ### Claude Code · Manual install
 
 ```bash
-git clone https://github.com/horizonchapter/clearmind
+git clone https://github.com/restdot/clearmind
 mkdir -p ~/.claude/skills
 cp -r clearmind/skills/clearmind ~/.claude/skills/
 ```
@@ -217,14 +217,14 @@ Modes apply to the current conversation. If the app summarizes a long chat, the 
 
 ## ✦ Contributing
 
-The best contribution is a message it got wrong. [Open an issue](https://github.com/horizonchapter/clearmind/issues/new/choose) with what you sent (remove anything private), what you got and what you expected. See [CONTRIBUTING.md](CONTRIBUTING.md).
+The best contribution is a message it got wrong. [Open an issue](https://github.com/restdot/clearmind/issues/new/choose) with what you sent (remove anything private), what you got and what you expected. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## ✦ Star history
 
-<a href="https://www.star-history.com/#horizonchapter/clearmind&Date">
+<a href="https://www.star-history.com/#restdot/clearmind&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=horizonchapter/clearmind&type=Date&theme=dark">
-    <img alt="Star history chart for horizonchapter/clearmind" src="https://api.star-history.com/svg?repos=horizonchapter/clearmind&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=restdot/clearmind&type=Date&theme=dark">
+    <img alt="Star history chart for restdot/clearmind" src="https://api.star-history.com/svg?repos=restdot/clearmind&type=Date">
   </picture>
 </a>
 

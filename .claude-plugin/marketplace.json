@@ -1,7 +1,7 @@
 {
   "name": "clearmind",
   "owner": {
-    "name": "Horizon Chapter"
+    "name": "rest."
   },
   "metadata": {
     "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies."
