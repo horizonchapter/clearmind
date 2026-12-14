@@ -4,9 +4,9 @@
   "description": "A voice dictation skill for AI agents. Keep corrections, track requests, and get shorter, structured replies.",
   "author": {
     "name": "rest.",
-    "url": "https://github.com/restdot"
+    "url": "https://github.com/restdigital"
   },
-  "repository": "https://github.com/restdot/clearmind",
+  "repository": "https://github.com/restdigital/clearmind",
   "icon": "./assets/clearmind-waveform-icon.png",
   "license": "MIT"
 }
