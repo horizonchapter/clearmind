@@ -1,14 +1,18 @@
 <p align="center">
-  <img src="assets/clearmind-waveform-transparent.png" width="360" alt="ClearMind">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/clearmind-logo-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/clearmind-logo-black.png">
+    <img src="assets/clearmind-logo-white.png" width="360" alt="ClearMind">
+  </picture>
 </p>
 
 <p align="center">A model-independent skill for voice dictation. Speak naturally and get a shorter, structured answer that keeps your requests, corrections and next steps.</p>
 
 <p align="center">
-  <a href="https://github.com/restdigital/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/restdigital/clearmind?style=flat-square&labelColor=151515&color=A67C38&label=release" alt="Release"></a>
-  <a href="bench/"><img src="https://img.shields.io/badge/tested-76%20cases-A67C38?style=flat-square&labelColor=151515" alt="Tested on 76 cases"></a>
-  <img src="https://img.shields.io/badge/runs%20code-none-A67C38?style=flat-square&labelColor=151515" alt="The skill runs no code">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-666666?style=flat-square&labelColor=151515" alt="MIT license"></a>
+  <a href="https://github.com/restdigital/clearmind/releases/latest"><img src="https://img.shields.io/github/v/release/restdigital/clearmind?style=flat-square&labelColor=151515&color=ffffff&label=release" alt="Release"></a>
+  <a href="bench/"><img src="https://img.shields.io/badge/tested-76%20cases-ffffff?style=flat-square&labelColor=151515" alt="Tested on 76 cases"></a>
+  <img src="https://img.shields.io/badge/runs%20code-none-ffffff?style=flat-square&labelColor=151515" alt="The skill runs no code">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffffff?style=flat-square&labelColor=151515" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -147,7 +151,7 @@ npx skills add restdigital/clearmind
 
 ### Claude Code · Plugin
 
-![Claude Code plugin](https://img.shields.io/badge/Install-Claude_Code_plugin-A67C38?style=flat-square&labelColor=151515)
+![Claude Code plugin](https://img.shields.io/badge/Install-Claude_Code_plugin-ffffff?style=flat-square&labelColor=151515)
 
 ```
 /plugin marketplace add restdigital/clearmind
